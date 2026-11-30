@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0.0",
+  "ticker": "PWRL",
+  "name": "Powerlaw Corp.",
+  "vehicleType": "closed-end-fund",
+  "yahooSymbol": "PWRL",
+  "premiumMode": "market",
+  "weightBasis": "net-assets",
+  "measurementDate": "2026-09-30",
+  "publicationDate": "2026-11-30",
+  "accession": "0002052053-26-000008",
+  "sourceLabel": "N-PORT-P + 424B3",
+  "shortSource": "N-PORT",
+  "navAsOf": "2026-09-30",
+  "navPerShare": 16.649999909622654,
+  "netAssets": 718487556,
+  "sharesOutstanding": 43152406,
+  "unknownDilution": false,
+  "note": "Sept 30, 2026 (fiscal year end). Net assets $718,487,556 from the N-PORT-P; NAV $16.65 from the Nov 30 424B3 and results release. The share count is net assets divided by that NAV, rounded (43,152,406); no filing yet prints it, and the audited N-CSR is still to come. Company-level fair values are the 424B3 portfolio table (19 companies, $666.5M, 92.76% of net assets); the N-PORT lists the SPVs. New in Q3: Atoms (CSS Solutions) and Stoke Space. Figma exited. July N-PORT redemptions of $1.0M are share repurchases.",
+  "sources": [
+    {
+      "fields": [
+        "netAssets"
+      ],
+      "sourceClass": "primary",
+      "issuer": "Powerlaw Corp.",
+      "filingType": "NPORT-P",
+      "accession": "0002052053-26-000008",
+      "url": "https://www.sec.gov/Archives/edgar/data/2052053/000205205326000008/primary_doc.xml",
+      "measurementDate": "2026-09-30",
+      "publicationDate": "2026-11-30",
+      "section": "Part B"
+    },
+    {
+      "fields": [
+        "lines",
+        "navPerShare"
+      ],
+      "sourceClass": "primary",
+      "issuer": "Powerlaw Corp.",
+      "filingType": "424B3",
+      "accession": "0001213900-26-124625",
+      "url": "https://www.sec.gov/Archives/edgar/data/2052053/000121390026124625/ea0313822-01_424b3.htm",
+      "measurementDate": "2026-09-30",
+      "publicationDate": "2026-11-30",
+      "section": "Net Asset Value; Current Portfolio"
+    }
+  ],
+  "lines": [
+    {
+      "companyId": "canva",
+      "fairValue": 11266883,
+      "role": "holding",
+      "label": "Canva common via SPV and Class B via forward contract"
+    },
+    {
+      "companyId": "colossal",
+      "fairValue": 40068647,
+      "role": "holding",
+      "label": "Colossal Biosciences common"
+    },
+    {
+      "companyId": "atoms",
+      "fairValue": 33414404,
+      "role": "holding",
+      "label": "CSS Solutions (Atoms) common and Class A preferred units",
+      "note": "New in Q3."
+    },
+    {
+      "companyId": "databricks",
+      "fairValue": 27662505,
+      "role": "holding",
+      "label": "Databricks Series A, J and L preferred via SPV"
+    },
+    {
+      "companyId": "deel",
+      "fairValue": 30002769,
+      "role": "holding",
+      "label": "Deel Series A-3 and E preferred"
+    },
+    {
+      "companyId": "kalshi",
+      "fairValue": 66621905,
+      "role": "holding",
+      "label": "Kalshi common and Series E preferred via SPV"
+    },
+    {
+      "companyId": "mercor",
+      "fairValue": 35681434,
+      "role": "holding",
+      "label": "Mercor Series C via SPV"
+    },
+    {
+      "companyId": "openai",
+      "fairValue": 101084544,
+      "role": "holding",
+      "label": "OpenAI Series A-3 preferred and Class A common via SPV"
+    },
+    {
+      "companyId": "kraken",
+      "fairValue": 37174413,
+      "role": "holding",
+      "label": "Payward (Kraken) common and preferred"
+    },
+    {
+      "companyId": "rippling",
+      "fairValue": 4950178,
+      "role": "holding",
+      "label": "People Center (Rippling) via SPV"
+    },
+    {
+      "companyId": "perplexity",
+      "fairValue": 8000201,
+      "role": "holding",
+      "label": "Perplexity Series E via SPV"
+    },
+    {
+      "companyId": "saronic",
+      "fairValue": 7840798,
+      "role": "holding",
+      "label": "Saronic preferred via SPV"
+    },
+    {
+      "companyId": "shield-ai",
+      "fairValue": 25070000,
+      "role": "holding",
+      "label": "Shield AI Series G via SPV"
+    },
+    {
+      "companyId": "spacex",
+      "fairValue": 146982167,
+      "role": "holding",
+      "label": "SpaceX Class A common, direct and via SPV"
+    },
+    {
+      "companyId": "stoke-space",
+      "fairValue": 19900000,
+      "role": "holding",
+      "label": "Stoke Space Series E via SPV",
+      "note": "New in Q3."
+    },
+    {
+      "companyId": "stripe",
+      "fairValue": 25316550,
+      "role": "holding",
+      "label": "Stripe Class B common"
+    },
+    {
+      "companyId": "tether",
+      "fairValue": 20041341,
+      "role": "holding",
+      "label": "Tether common via SPV"
+    },
+    {
+      "companyId": "vast-data",
+      "fairValue": 25051921,
+      "role": "holding",
+      "label": "Vast Data via SPV"
+    },
+    {
+      "companyId": "waymo",
+      "fairValue": 360000,
+      "role": "holding",
+      "label": "Waymo forward contract"
+    },
+    {
+      "companyId": "other-net-assets",
+      "fairValue": 51996896,
+      "role": "residual",
+      "label": "Other net assets",
+      "note": "7.24% of Sept 30 net assets: Treasury bills ($67.9M), money market ($2.4M) and other assets, less liabilities ($73.2M). Not a portfolio company."
+    }
+  ]
+}

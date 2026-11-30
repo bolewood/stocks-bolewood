@@ -61,7 +61,7 @@ test("book filenames carry the measurement date and accession or source id", () 
   for (const file of files) {
     assert.match(file, /^\d{4}-\d{2}-\d{2}__(?:\d{10}-\d{2}-\d{6}|[a-z0-9-]+)\.json$/);
   }
-  assert.equal(snapshots.length, 15);
+  assert.equal(snapshots.length, 16);
 });
 
 test("DXYZ June 30 reconciles to the filed ledger", () => {
@@ -454,6 +454,18 @@ test("RVI 9/30 N-PORT: ties to net assets, 27,247,215 shares, NAV $29.20", () =>
   const pos = positionsByCompany(rvi, companyMap);
   assert.equal(pos.get("openai").fairValue, 74_998_783.71);
   assert.ok(Math.abs(pos.get("databricks").fairValue - 108_745_219) < 1);
+});
+
+test("PWRL 9/30: 424B3 company table + N-PORT net assets, NAV $16.65", () => {
+  const pwrl = defaultSnapshot(fundSeries(snapshots, "PWRL"));
+  assert.equal(pwrl.measurementDate, "2026-09-30");
+  assert.equal(pwrl.netAssets, 718_487_556);
+  assert.ok(Math.abs(pwrl.navPerShare - 16.65) < 0.005);
+  assert.equal(pwrl.lines.reduce((total, line) => total + line.fairValue, 0), pwrl.netAssets);
+  const pos = positionsByCompany(pwrl, companyMap);
+  assert.equal(pos.get("openai").fairValue, 101_084_544);
+  assert.equal(pos.get("spacex").fairValue, 146_982_167);
+  assert.equal(pos.has("figma"), false);
 });
 
 test("VCX 9/30 N-PORT: ties to net assets, Anthropic unchanged, OpenAI from the 8.8% exposure", () => {
