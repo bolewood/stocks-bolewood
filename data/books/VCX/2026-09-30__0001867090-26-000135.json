@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0.0",
+  "ticker": "VCX",
+  "name": "Fundrise Innovation Fund",
+  "vehicleType": "closed-end-fund",
+  "yahooSymbol": "VCX",
+  "premiumMode": "market",
+  "weightBasis": "net-assets",
+  "measurementDate": "2026-09-30",
+  "publicationDate": "2026-11-27",
+  "accession": "0001867090-26-000135",
+  "sourceLabel": "N-PORT-P + N-CSRS",
+  "shortSource": "N-PORT",
+  "navAsOf": "2026-09-30",
+  "navPerShare": 22.332611816081602,
+  "netAssets": 809498666.89,
+  "sharesOutstanding": 36247380,
+  "unknownDilution": true,
+  "dilutionNote": "The fund has a $1B shelf and a Jefferies at-the-market program (Sept 9, 2026). It sold 450,242 shares in September at $30.70; sales after Sept 30 are not yet reported.",
+  "note": "Sept 30, 2026 N-PORT-P net assets and the semi-annual N-CSRS (period Apr 1 to Sept 30; fiscal year still ends Mar 31). Anthropic is unchanged from June 30 at $173.6M (still the Series H-1 mark); the Nov 19 IPO is a subsequent event and is not in this NAV. The third Anthropic vehicle (HOF Capital AG Follow On) left between Mar 31 and June 30; no filing gives its exit price. The $150M T-bill was bought with $148.3M of same-day-maturing TD repo, so the cash and liability lines largely offset.",
+  "sources": [
+    {
+      "fields": [
+        "netAssets",
+        "lines"
+      ],
+      "sourceClass": "primary",
+      "issuer": "Fundrise Innovation Fund",
+      "filingType": "NPORT-P",
+      "accession": "0001867090-26-000135",
+      "url": "https://www.sec.gov/Archives/edgar/data/1867090/000186709026000135/xslFormNPORT-P_X01/primary_doc.xml",
+      "measurementDate": "2026-09-30",
+      "publicationDate": "2026-11-27",
+      "section": "Schedule of investments"
+    },
+    {
+      "fields": [
+        "sharesOutstanding",
+        "navPerShare",
+        "lines"
+      ],
+      "sourceClass": "primary",
+      "issuer": "Fundrise Innovation Fund",
+      "filingType": "N-CSRS",
+      "accession": "0001999371-26-026416",
+      "url": "https://www.sec.gov/Archives/edgar/data/1867090/000199937126026416/vcx-ncsrs_093026.htm",
+      "measurementDate": "2026-09-30",
+      "publicationDate": "2026-11-27",
+      "section": "Statement of assets and liabilities p. 9; economic exposure p. 8; Note 11"
+    }
+  ],
+  "lines": [
+    {
+      "companyId": "reverse-repo",
+      "fairValue": -178506210.16,
+      "role": "liability",
+      "note": "Barclays $30.2M (against the CMBS) and TD Securities $148.3M (against the T-bill, matured Oct 13)."
+    },
+    {
+      "companyId": "loyal",
+      "fairValue": 9999989.72,
+      "role": "holding",
+      "label": "Series C preferred"
+    },
+    {
+      "companyId": "handshake",
+      "fairValue": 3415350.0,
+      "role": "holding",
+      "label": "Series C and D preferred"
+    },
+    {
+      "companyId": "cmbs",
+      "fairValue": 64990184.45,
+      "role": "other",
+      "note": "Eight data-center CMBS lots, Barclays repo collateral."
+    },
+    {
+      "companyId": "stripe",
+      "fairValue": 617652.0,
+      "role": "holding",
+      "label": "Common"
+    },
+    {
+      "companyId": "anthropic",
+      "fairValue": 173628474.0,
+      "role": "holding",
+      "label": "SaxeCap Advisors VIII and AI Access 12",
+      "note": "Co-investment vehicles. Filed fair value, unchanged from June 30 to the dollar (still the Series H-1 mark, $58.90 post-split). Note 11: the Nov 19 IPO did not affect the Sept 30 value."
+    },
+    {
+      "companyId": "ramp",
+      "fairValue": 36987960.0,
+      "role": "holding",
+      "label": "Series A-2, C-1, and common"
+    },
+    {
+      "companyId": "luminos",
+      "fairValue": 363711.46,
+      "role": "holding",
+      "note": "Seed 2 and Seed 1."
+    },
+    {
+      "companyId": "canva",
+      "fairValue": 9598642.34,
+      "role": "holding",
+      "label": "Common"
+    },
+    {
+      "companyId": "erebor",
+      "fairValue": 8637885.02,
+      "role": "holding",
+      "label": "Preferred"
+    },
+    {
+      "companyId": "immuta",
+      "fairValue": 1021600.0,
+      "role": "holding",
+      "note": "Common."
+    },
+    {
+      "companyId": "rhino",
+      "fairValue": 1414783.16,
+      "role": "holding",
+      "note": "Series P, D-1A, and D-1."
+    },
+    {
+      "companyId": "inspectify",
+      "fairValue": 5999965.01,
+      "role": "holding",
+      "note": "Preferred and a SAFE."
+    },
+    {
+      "companyId": "crusoe",
+      "fairValue": 10000000.0,
+      "role": "holding",
+      "label": "Preferred",
+      "note": "New in Q3."
+    },
+    {
+      "companyId": "hightouch",
+      "fairValue": 1286692.1,
+      "role": "holding",
+      "label": "Common and preferred"
+    },
+    {
+      "companyId": "openai",
+      "fairValue": 71235882.69,
+      "role": "holding",
+      "label": "AI-LLM, LLC (OpenAI share, estimated)",
+      "note": "AI-LLM is $74,505,000. N-CSRS p. 8 puts OpenAI at 8.8% of net assets, held through one vehicle that also holds a company under 1%; this line is 8.8% \u00d7 net assets (rounding range $70.8M\u2013$71.6M). Quiet OA Access and HOF Capital AP Growth ($84.2M at June 30) are gone; the filings do not explain the change."
+    },
+    {
+      "companyId": "ai-llm",
+      "fairValue": 3269117.31,
+      "role": "holding",
+      "label": "AI-LLM, LLC (remainder)",
+      "note": "The rest of AI-LLM: the other portfolio company the N-CSRS says is under 1% of net assets."
+    },
+    {
+      "companyId": "risotto",
+      "fairValue": 500431.43,
+      "role": "holding",
+      "note": "Seed 2 and Seed 1."
+    },
+    {
+      "companyId": "flock",
+      "fairValue": 24179907.0,
+      "role": "holding",
+      "label": "Class B, A, A First SAFE, and C"
+    },
+    {
+      "companyId": "polymarket",
+      "fairValue": 8760273.84,
+      "role": "holding",
+      "label": "Common and preferred",
+      "note": "New in Q3 (Blockratize, Inc.)."
+    },
+    {
+      "companyId": "ditto",
+      "fairValue": 999992.78,
+      "role": "holding",
+      "note": "Series B."
+    },
+    {
+      "companyId": "shield-ai",
+      "fairValue": 5100135.13,
+      "role": "holding",
+      "label": "Preferred",
+      "note": "New in Q3."
+    },
+    {
+      "companyId": "anduril",
+      "fairValue": 5246199.0,
+      "role": "holding",
+      "label": "Direct preferred",
+      "note": "Direct preferred only. The CIV is a separate line."
+    },
+    {
+      "companyId": "epic-games",
+      "fairValue": 19179610.0,
+      "role": "holding",
+      "label": "Common"
+    },
+    {
+      "companyId": "us-treasury-bill",
+      "fairValue": 149809909.5,
+      "role": "cash",
+      "label": "U.S. Treasury bill, due Oct 13, 2026",
+      "note": "$150M par. Bought at quarter end with $148.3M of TD Securities repo maturing the same day (see the reverse-repo line)."
+    },
+    {
+      "companyId": "spacex",
+      "fairValue": 22330250.0,
+      "role": "holding",
+      "label": "SP Private Investments XIII",
+      "note": "3,009 units (5,100 at June 30; partly sold in Q3). Filed SPV fair value, not the live SPCX quote."
+    },
+    {
+      "companyId": "fluidstack",
+      "fairValue": 19312500.0,
+      "role": "holding",
+      "label": "FSTK FR, LP"
+    },
+    {
+      "companyId": "omni",
+      "fairValue": 1219917.0,
+      "role": "holding",
+      "note": "Series B-1."
+    },
+    {
+      "companyId": "anyscale",
+      "fairValue": 2493722.96,
+      "role": "holding",
+      "label": "Common"
+    },
+    {
+      "companyId": "theory-ventures",
+      "fairValue": 5481116.01,
+      "role": "holding",
+      "note": "10.0% promissory note maturing April 28, 2033."
+    },
+    {
+      "companyId": "gumloop",
+      "fairValue": 67225.0,
+      "role": "holding",
+      "note": "Series A-2."
+    },
+    {
+      "companyId": "jpm-treasury",
+      "fairValue": 2545167.83,
+      "role": "cash",
+      "note": "On the schedule of investments"
+    },
+    {
+      "companyId": "fivetran",
+      "fairValue": 15000018.0,
+      "role": "holding",
+      "label": "Preferred"
+    },
+    {
+      "companyId": "databricks",
+      "fairValue": 96631326.0,
+      "role": "holding",
+      "label": "AI Growth GRT, LLC",
+      "note": "Partnership NAV practical expedient, not a look-through to Databricks shares.",
+      "valuation": "practical-expedient"
+    },
+    {
+      "companyId": "figure",
+      "fairValue": 9999989.75,
+      "role": "holding",
+      "label": "Preferred"
+    },
+    {
+      "companyId": "vanta",
+      "fairValue": 10115608.02,
+      "role": "holding",
+      "label": "Preferred"
+    },
+    {
+      "companyId": "nscale",
+      "fairValue": 10000000.0,
+      "role": "holding",
+      "label": "2% PIK convertible note",
+      "note": "New in Q3."
+    },
+    {
+      "companyId": "databricks",
+      "fairValue": 30967200.0,
+      "role": "holding",
+      "label": "Common stock",
+      "note": "Direct common, 122,400 shares. The SPV is a separate line."
+    },
+    {
+      "companyId": "span",
+      "fairValue": 10000000.0,
+      "role": "holding",
+      "label": "SAFE",
+      "note": "New in Q3."
+    },
+    {
+      "companyId": "prometheus",
+      "fairValue": 15000000.0,
+      "role": "holding",
+      "label": "RWL AI, LLC"
+    },
+    {
+      "companyId": "anduril",
+      "fairValue": 21578178.0,
+      "role": "holding",
+      "label": "8VC ANSE SPV",
+      "note": "Co-investment vehicle, separate from the direct line."
+    },
+    {
+      "companyId": "wild-canyons",
+      "fairValue": 47405000.0,
+      "role": "other",
+      "label": "Promissory note, $49.9M par, due Sept 8, 2031",
+      "note": "New Sept 9, 2026. No coupon listed; carried at $47.4M."
+    },
+    {
+      "companyId": "cash-unscheduled",
+      "fairValue": 45905163.25,
+      "role": "cash",
+      "note": "Cash on the Sept 30 statement of assets and liabilities, separate from the JPM money-market line."
+    },
+    {
+      "companyId": "other-assets",
+      "fairValue": 5708147.29,
+      "role": "residual",
+      "note": "Other assets ($10.86M: prepaid, deferred offering costs, receivables) less other liabilities ($5.15M), from N-PORT total assets and liabilities. Matches the N-CSRS balance sheet."
+    }
+  ]
+}

@@ -61,7 +61,7 @@ test("book filenames carry the measurement date and accession or source id", () 
   for (const file of files) {
     assert.match(file, /^\d{4}-\d{2}-\d{2}__(?:\d{10}-\d{2}-\d{6}|[a-z0-9-]+)\.json$/);
   }
-  assert.equal(snapshots.length, 14);
+  assert.equal(snapshots.length, 15);
 });
 
 test("DXYZ June 30 reconciles to the filed ledger", () => {
@@ -443,12 +443,25 @@ test("NAV staleness is measured from today's date, over 75 days", () => {
   assert.equal(isStaleNav("2026-09-04", "2026-11-18"), false);
   assert.equal(isStaleNav("2026-09-03", "2026-11-18"), true);
   assert.equal(isStaleNav("2026-09-30", null), null);
-  for (const ticker of ["VCX", "RVI"]) {
-    const current = defaultSnapshot(fundSeries(snapshots, ticker));
-    assert.equal(current.measurementDate, "2026-06-30");
-    assert.equal(current.pendingFiling.form, "NPORT-P");
-    assert.equal(current.pendingFiling.dueBy, "2026-11-29");
-  }
+  const rvi = defaultSnapshot(fundSeries(snapshots, "RVI"));
+  assert.equal(rvi.measurementDate, "2026-06-30");
+  assert.equal(rvi.pendingFiling.form, "NPORT-P");
+  assert.equal(rvi.pendingFiling.dueBy, "2026-11-29");
+});
+
+test("VCX 9/30 N-PORT: ties to net assets, Anthropic unchanged, OpenAI from the 8.8% exposure", () => {
+  const vcx = defaultSnapshot(fundSeries(snapshots, "VCX"));
+  assert.equal(vcx.measurementDate, "2026-09-30");
+  assert.equal(vcx.accession, "0001867090-26-000135");
+  assert.equal(vcx.pendingFiling, undefined);
+  assert.equal(vcx.sharesOutstanding, 36_247_380);
+  assert.ok(Math.abs(vcx.navPerShare - 22.33) < 0.005);
+  const sum = vcx.lines.reduce((total, line) => total + line.fairValue, 0);
+  assert.ok(Math.abs(sum - 809_498_666.89) < 0.01);
+  const pos = positionsByCompany(vcx, companyMap);
+  assert.equal(pos.get("anthropic").fairValue, 173_628_474);
+  assert.ok(Math.abs(pos.get("openai").weight - 0.088) < 1e-9);
+  assert.ok(Math.abs(pos.get("databricks").fairValue - 127_598_526) < 1);
 });
 
 test("ARKVX rolls to the audited July 31 N-CSR; lines tie to net assets", () => {

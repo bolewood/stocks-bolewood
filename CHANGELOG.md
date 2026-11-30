@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.24.0.0] — 2026-11-30
+
+- VCX rolls to its September 30, 2026 filings (NPORT-P and the semi-annual N-CSRS, both filed Nov 27): net assets $809.5M, NAV $22.33, 36,247,380 shares. The 450,242 new shares came from a Jefferies at-the-market program in September, sold at $30.70, above NAV.
+- Anthropic is unchanged at $173.6M (21.4% of net assets, Series H-1 mark, $58.90 per ANT share). Nothing was sold from the two remaining vehicles. The "VCX sold Anthropic" story traces to a third vehicle that left between March 31 and June 30, already reflected here; no filing gives its price. The IPO is a subsequent event, not in the September 30 NAV.
+- OpenAI is now held through AI-LLM, LLC: about $71.2M (8.8% of net assets, rounded) vs $84.2M in two vehicles at June 30. The filings don't explain the change.
+- `/book`: new VCX September 30 column (73 filing lines → 44 rows, tied to net assets to the cent; the $150M T-bill and its $148.3M same-day TD repo are shown as cash and liability). New companies: Nscale, Span, Polymarket, Wild Canyons note, Treasury bills.
+- `/ai`: VCX share count, NAV and OpenAI leg roll to September 30; Anthropic leg unchanged. Reference results: only VCX rows change.
+- `/vcx`: positions rebased to September 30. New "Anthropic at live ANT" preset scales the Anthropic vehicles by ANT ÷ $58.90. The June 1 Notice/Ventuals presets are retired (pre-IPO and computed against the old ~$864B reading, which this page still showed). Share-count note now covers the ATM.
+
 ## [0.23.0.0] — 2026-11-19
 
 - Anthropic IPO priced at **$83.00** on Nov 18 (pricing FWP and 424B4; AP, TechCrunch and CNN coverage), above the $70–$78 range. The offering was upsized to 980M shares ($81.34B), alongside a $26.0B Class N placement at $83.

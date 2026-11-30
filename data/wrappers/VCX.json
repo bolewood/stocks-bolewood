@@ -7,20 +7,20 @@
   "wrapperType": "closed-end-fund",
   "denominatorType": "market-cap",
   "confidence": "medium",
-  "note": "Trades at a large premium to NAV. Denominator is market cap, not NAV. Lockup expiration accelerated; shares freely tradeable as of Aug 14, 2026.",
+  "note": "Trades at a large premium to NAV. Denominator is market cap, not NAV. Lockup expiration accelerated; shares freely tradeable as of Aug 14, 2026. Since Sept 9, 2026 the fund can issue shares through a Jefferies at-the-market program under a $1B shelf.",
   "shareCount": {
-    "value": 35797138,
-    "asOf": "2026-06-30",
-    "note": "35,797,138 common from the March 31, 2026 N-CSR/A. June 30 NPORT-P Item B.6 reports $0 sales and $0 redemptions for April, May and June, so the audited share count is unchanged. Affiliated holder Fundrise Real Estate Interval Fund (N-CSRS filed 2026-08-31) confirms holding 1,163,216 shares at June 30 with $192.9M sold since listing. Converted from a tender-offer fund to a listed CEF on 2026-03-19 (NYSE: VCX). No post-listing continuous offering."
+    "value": 36247380,
+    "asOf": "2026-09-30",
+    "note": "36,247,380 common at Sept 30, 2026 (N-CSRS statement of assets and liabilities, p. 9). The 35,797,138 audited at March 31 plus 450,242 sold in September through the Jefferies at-the-market program at a $30.70 weighted average ($13.8M gross; N-CSRS Note 4; NPORT-P Item B.6 September sales $13,821,823). No repurchases, redemptions or distributions. ATM sales after Sept 30 are not yet reported, so the live count may be higher."
   },
-  "filedNavPerShare": 21.70476203768022,
-  "filedNetAssets": 776968361.92,
+  "filedNavPerShare": 22.332611816081602,
+  "filedNetAssets": 809498666.89,
   "listedOn": "2026-03-19",
-  "sharesNote": "35,797,138 common (N-CSR/A 2026-03-31), confirmed outstanding at June 30 by NPORT-P zero flows and Interval Fund N-CSRS affiliate reconciliation. ESTIMATED keeps that share count and rolls Anthropic from the NPORT-implied ~$864B mark to Series H; OpenAI lots were unchanged at the Feb 2026 ~$850B fund mark, so ESTIMATED only rolls the $850B→$852B last-primary step.",
+  "sharesNote": "36,247,380 common at Sept 30, 2026 (N-CSRS p. 9), including 450,242 ATM shares sold in September. ESTIMATED keeps that share count. Anthropic is already at the Series H-1 mark, so ESTIMATED leaves it unchanged; OpenAI (now inside AI-LLM, LLC) keeps the Feb 2026 ~$850B measurement assumption, so ESTIMATED only rolls the $850B→$852B last-primary step.",
   "security": {
     "label": "Fund NAV",
     "linear": true,
-    "footnote": "Anthropic: VCX files no per-share price or share count. Its June 30 lots rose 2.2729709× from Series G-1 ($259.14 × 2.2729709 = $589.02), the Series H-1 price ($589.0095, S-1 p. F-47); share-equivalents = fair value ÷ $589.0095, then ÷ the FD share count."
+    "footnote": "Anthropic: VCX files no per-share price or share count. Its lots rose 2.2729709× from March 31 to June 30 (Series G-1 $259.14 × 2.2729709 = $589.02, the Series H-1 price $589.0095, S-1 p. F-47) and were unchanged at Sept 30; share-equivalents = fair value ÷ $589.0095, then ÷ the FD share count. The Nov 19 IPO is a subsequent event not in the Sept 30 NAV."
   },
   "sources": [
     {
@@ -31,14 +31,14 @@
       "sourceClass": "primary",
       "issuer": "Fundrise Innovation Fund",
       "filingType": "NPORT-P",
-      "accession": "0001867090-26-000109",
-      "documentDate": "2026-06-30",
-      "asOf": "2026-06-30",
-      "url": "https://www.sec.gov/Archives/edgar/data/1867090/000186709026000109/xslFormNPORT-P_X01/primary_doc.xml",
-      "note": "Net assets $776,968,361.92, total assets $813,141,712.26, liabilities $36,173,350.34. NAV per share is net assets ÷ 35,797,138 shares. Signed 2026-08-27, filed 2026-08-28. Also referencing Schedule of Investments (04400.htm).",
-      "measurementDate": "2026-06-30",
-      "publicationDate": null,
-      "section": "See source note"
+      "accession": "0001867090-26-000135",
+      "documentDate": "2026-09-30",
+      "asOf": "2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1867090/000186709026000135/xslFormNPORT-P_X01/primary_doc.xml",
+      "note": "Net assets $809,498,666.89, total assets $993,153,681.55, liabilities $183,655,014.66 (incl. $178.5M reverse repos, $148.3M of it financing a $150M T-bill). NAV per share is net assets ÷ 36,247,380 shares. Filed 2026-11-27.",
+      "measurementDate": "2026-09-30",
+      "publicationDate": "2026-11-27",
+      "section": "Part B; schedule of investments"
     },
     {
       "fields": [
@@ -46,14 +46,15 @@
       ],
       "sourceClass": "primary",
       "issuer": "Fundrise Innovation Fund",
-      "filingType": "N-CSR/A",
-      "accession": "0001999371-26-011950",
-      "documentDate": "2026-03-31",
-      "asOf": "2026-03-31",
-      "note": "Net assets $678,918k, NAV $18.97, 35,797,138 shares. Share count carried forward; June 30 NPORT does not reprint SO.",
-      "measurementDate": "2026-03-31",
-      "publicationDate": null,
-      "section": "See source note"
+      "filingType": "N-CSRS",
+      "accession": "0001999371-26-026416",
+      "documentDate": "2026-09-30",
+      "asOf": "2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1867090/000199937126026416/vcx-ncsrs_093026.htm",
+      "publicationDate": "2026-11-27",
+      "measurementDate": "2026-09-30",
+      "note": "Semi-annual report for the six months ended Sept 30, 2026 (fiscal year still ends March 31). Net assets $809,499K, 36,247,380 shares, NAV $22.33. Note 4: 450,242 shares sold through the ATM in September.",
+      "section": "Statement of assets and liabilities p. 9; Note 4 p. 22"
     },
     {
       "fields": [
@@ -66,7 +67,7 @@
       "documentDate": "2026-06-30",
       "asOf": "2026-06-30",
       "url": "https://www.sec.gov/Archives/edgar/data/1777677/000177767726000057/primary-document.htm",
-      "note": "Note 6 affiliated investments schedule: confirms $50M initial cost, $192.885M sales proceeds, and 1,163,216 shares ($100.537M Level 1 FV) remaining as of June 30, 2026. Filed August 31, 2026.",
+      "note": "Note 6 affiliated investments schedule: confirms $50M initial cost, $192.885M sales proceeds, and 1,163,216 shares ($100.537M Level 1 FV) remaining as of June 30, 2026. Filed August 31, 2026. Historical: supports the March 31 base of the share count.",
       "measurementDate": "2026-06-30",
       "publicationDate": null,
       "section": "See source note"
@@ -76,7 +77,7 @@
     "basis": "filed-fv-equiv",
     "holdingSecurity": "fund-interest",
     "reportedFairValue": 173628474,
-    "fairValueAsOf": "2026-06-30",
+    "fairValueAsOf": "2026-09-30",
     "measurementCompanyMark": "anthropic-vcx-nport-2026-06-30",
     "measurementMarkAsOf": "2026-06-30",
     "confidence": "medium",
@@ -88,21 +89,21 @@
         "sourceClass": "primary",
         "issuer": "Fundrise Innovation Fund",
         "filingType": "NPORT-P",
-        "accession": "0001867090-26-000109",
-        "documentDate": "2026-06-30",
-        "asOf": "2026-06-30",
-        "url": "https://www.sec.gov/Archives/edgar/data/1867090/000186709026000109/xslFormNPORT-P_X01/primary_doc.xml",
-        "note": "SaxeCap Advisors VIII, LP $128,169,056 + AI Access 12, LLC $45,459,418. Both lots are 2.2729709× their March 31 NPORT values (SaxeCap $56,388,340; AI Access 12 $20,000,000), so this is a mark, not a new subscription. Together they were $76,388,340 of the 3/31 N-CSR Anthropic $112,418k economic issuer total. HOF Capital AG Follow On, LLC ($36,029,463 at 3/31) is absent at 6/30. Also referencing Schedule of Investments (04400.htm).",
-        "publicationDate": "2026-08-28",
-        "measurementDate": "2026-06-30",
-        "section": "See source note"
+        "accession": "0001867090-26-000135",
+        "documentDate": "2026-09-30",
+        "asOf": "2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1867090/000186709026000135/xslFormNPORT-P_X01/primary_doc.xml",
+        "publicationDate": "2026-11-27",
+        "measurementDate": "2026-09-30",
+        "note": "SaxeCap Advisors VIII, LP $128,169,056 + AI Access 12, LLC $45,459,418 = $173,628,474, identical to the June 30 NPORT (0001867090-26-000109) and with unchanged cost ($8,534K and $20,800K), so nothing was sold from either vehicle in Q3. N-CSRS p. 8 economic exposure: Anthropic PBC 21.4% of net assets, held indirectly. N-CSRS Note 11: the Nov 2026 IPO occurred after the reporting date and did not affect the Sept 30 fair value. The third Anthropic vehicle, HOF Capital AG Follow On ($36.0M at March 31), left between March 31 and June 30; no filing gives its exit price.",
+        "section": "Schedule of investments; N-CSRS p. 8 and Note 11"
       },
       {
         "fields": [
           "measurementCompanyMark"
         ],
         "sourceClass": "assumption",
-        "note": "June 30 mark = Series G-1 $259.14 × 2.2729709 (VCX's common lot multiple, March 31 -> June 30 NPORT) = $589.02 per pre-split share, the Series H-1 price ($589.0095) within rounding; $965B post-money. Corrected 2026-11-18 from ~$863.7B / $527.17, which applied the multiple to post-money and ignored shares issued between Series G and H (overstated share-equivalents by 11.7%).",
+        "note": "June 30 mark (unchanged at Sept 30) = Series G-1 $259.14 × 2.2729709 (VCX's common lot multiple, March 31 -> June 30 NPORT) = $589.02 per pre-split share, the Series H-1 price ($589.0095) within rounding; $965B post-money. Corrected 2026-11-18 from ~$863.7B / $527.17, which applied the multiple to post-money and ignored shares issued between Series G and H (overstated share-equivalents by 11.7%).",
         "publicationDate": "2026-11-18",
         "url": "https://www.sec.gov/Archives/edgar/data/1867090/000186709026000109/04400.htm",
         "measurementDate": "2026-06-30",
@@ -110,16 +111,16 @@
         "section": "S-1 pp. 13, F-47"
       }
     ],
-    "evidenceNote": "Estimation assumption: VCX files no Anthropic per-share price, so share-equivalents (294,780.43 pre-split units) use the inferred June 30 mark: Series G-1 $259.14 × VCX's 2.2729709 lot multiple = the Series H-1 price, $589.0095 per pre-split share (S-1 p. F-47), then divide by the FD share count."
+    "evidenceNote": "Estimation assumption: VCX files no Anthropic per-share price, so share-equivalents (294,780.43 pre-split units) use the inferred mark, unchanged from June 30 to Sept 30: Series G-1 $259.14 × VCX's 2.2729709 lot multiple = the Series H-1 price, $589.0095 per pre-split share (S-1 p. F-47), then divide by the FD share count."
   },
   "openai": {
     "basis": "filed-fv-equiv",
     "holdingSecurity": "fund-interest",
-    "reportedFairValue": 84162466,
-    "fairValueAsOf": "2026-06-30",
+    "reportedFairValue": 71235882.69,
+    "fairValueAsOf": "2026-09-30",
     "measurementCompanyMark": "openai-feb-2026",
     "measurementMarkAsOf": "2026-02",
-    "confidence": "medium",
+    "confidence": "low",
     "sources": [
       {
         "fields": [
@@ -127,22 +128,22 @@
         ],
         "sourceClass": "primary",
         "issuer": "Fundrise Innovation Fund",
-        "filingType": "NPORT-P",
-        "accession": "0001867090-26-000109",
-        "documentDate": "2026-06-30",
-        "asOf": "2026-06-30",
-        "url": "https://www.sec.gov/Archives/edgar/data/1867090/000186709026000109/xslFormNPORT-P_X01/primary_doc.xml",
-        "note": "Quiet OA Access LP $64,613,489 + HOF Capital AP Growth, LLC $19,548,977 — identical to the March 31 NPORT lots, which summed to the N-CSR OpenAI $84,163k economic-issuer total. Also referencing Schedule of Investments (04400.htm).",
-        "publicationDate": "2026-08-28",
-        "measurementDate": "2026-06-30",
-        "section": "See source note"
+        "filingType": "N-CSRS",
+        "accession": "0001999371-26-026416",
+        "documentDate": "2026-09-30",
+        "asOf": "2026-09-30",
+        "url": "https://www.sec.gov/Archives/edgar/data/1867090/000199937126026416/vcx-ncsrs_093026.htm",
+        "publicationDate": "2026-11-27",
+        "measurementDate": "2026-09-30",
+        "note": "N-CSRS p. 8 economic exposure: OpenAI Group PBC 8.8% of net assets, held through one LLC investment vehicle that also holds a company under 1% of net assets. 8.8% × $809,498,666.89 = $71,235,883 (rounding range $70.8M–$71.6M). The only vehicle that fits is AI-LLM, LLC ($74,505,000 at Sept 30, NPORT 0001867090-26-000135; $23,105,000 at June 30). Quiet OA Access ($64,613,489) and HOF Capital AP Growth ($19,548,977) are gone at Sept 30; the cash-flow statement shows $64,110K of investments received in kind. The filings do not explain the roughly $13M drop in OpenAI exposure.",
+        "section": "N-CSRS p. 8; NPORT schedule of investments"
       },
       {
         "fields": [
           "measurementCompanyMark"
         ],
         "sourceClass": "assumption",
-        "note": "Feb 2026 ~$850B fund-mark print used as the measurement company valuation. Unchanged dollar FV at June 30, so the mark was not rolled. The filing supports the lot values, not the $850B denominator; the historical Hiive print is not archived. Retained as an unverified modeling assumption.",
+        "note": "Feb 2026 ~$850B fund-mark print kept as the measurement company valuation. The Sept 30 filing gives the OpenAI exposure only as a rounded percent and no round, so the mark is not rolled. The historical Hiive print is not archived. Retained as an unverified modeling assumption.",
         "publicationDate": "2026-08-28",
         "url": "https://www.sec.gov/Archives/edgar/data/1867090/000186709026000109/04400.htm",
         "measurementDate": "2026-06-30",
@@ -150,6 +151,6 @@
         "section": "See source note"
       }
     ],
-    "evidenceNote": "Filed fair value with an inferred measurement valuation; scenario equivalent, not filed ownership."
+    "evidenceNote": "Filed exposure percent (8.8%, rounded) with an inferred measurement valuation; scenario equivalent, not filed ownership."
   }
 }

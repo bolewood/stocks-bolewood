@@ -1089,6 +1089,21 @@
     },
     "wayve": {
       "name": "Wayve Technologies"
+    },
+    "us-treasury-bill": {
+      "name": "U.S. Treasury bills"
+    },
+    "wild-canyons": {
+      "name": "Wild Canyons Holdings (promissory note)"
+    },
+    "nscale": {
+      "name": "Nscale"
+    },
+    "span": {
+      "name": "Span"
+    },
+    "polymarket": {
+      "name": "Polymarket"
     }
   }
 }
