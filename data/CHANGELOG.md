@@ -2,6 +2,13 @@
 
 Typed entries: **Data update** · **Correction** · **Methodology change** · **Schema change**.
 
+## [1.4.0] - 2026-11-30 (data update: RVI September 30; PIIVX removed)
+
+### Data update
+- `books/RVI/2026-09-30__0001193125-26-475951.json`: NPORT-P and N-CSRS `0002085091-26-000018`. Net assets $795,730,942.48; 27,247,215 shares (N-CSRS statement of assets and liabilities; the June 30 book's 27,248,956 was derived from a rounded NAV); NAV $29.20. Lines tie to net assets; liabilities less other assets −$3,896,426.84. The June 30 book's `pendingFiling` is removed.
+- `books/PIIVX/` deleted; PIIVX dropped from `BOOK_FUND_ORDER` and `BOOK_PRICE_TICKERS`.
+- `companies.json`: `whatnot`, `cognition`.
+
 ## [1.4.0] - 2026-11-30 (data update: VCX September 30)
 
 ### Data update

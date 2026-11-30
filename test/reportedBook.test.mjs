@@ -329,10 +329,7 @@ test("new fund columns reconcile, and a portfolio-mix book stays out of dollars 
   const anth = positionsByCompany(arkvx, companyMap).get("anthropic");
   assert.equal(positionMetrics(anth, arkvx, 50).per100, 100 * anth.weight);
   assert.equal(orderedTickers(snapshots).includes("RVII"), true);
-  const piivx = book("PIIVX", "2026-06-30");
-  assert.equal(piivx.premiumMode, "none");
-  const psfSpacex = positionsByCompany(piivx, companyMap).get("spacex");
-  assert.ok(Math.abs(psfSpacex.weight - 0.2368) < 0.002);
+  assert.equal(orderedTickers(snapshots).includes("PIIVX"), false);
   const nslr = book("NSLR", "2026-06-30");
   assert.ok(Math.abs(weight(nslr, "whoop") - 0.4237) < 0.001);
   assert.equal(positionsByCompany(nslr, companyMap).get("openai").fairValue, 59_302_645);
@@ -443,10 +440,20 @@ test("NAV staleness is measured from today's date, over 75 days", () => {
   assert.equal(isStaleNav("2026-09-04", "2026-11-18"), false);
   assert.equal(isStaleNav("2026-09-03", "2026-11-18"), true);
   assert.equal(isStaleNav("2026-09-30", null), null);
+});
+
+test("RVI 9/30 N-PORT: ties to net assets, 27,247,215 shares, NAV $29.20", () => {
   const rvi = defaultSnapshot(fundSeries(snapshots, "RVI"));
-  assert.equal(rvi.measurementDate, "2026-06-30");
-  assert.equal(rvi.pendingFiling.form, "NPORT-P");
-  assert.equal(rvi.pendingFiling.dueBy, "2026-11-29");
+  assert.equal(rvi.measurementDate, "2026-09-30");
+  assert.equal(rvi.accession, "0001193125-26-475951");
+  assert.equal(rvi.pendingFiling, undefined);
+  assert.equal(rvi.sharesOutstanding, 27_247_215);
+  assert.ok(Math.abs(rvi.navPerShare - 29.2) < 0.005);
+  const sum = rvi.lines.reduce((total, line) => total + line.fairValue, 0);
+  assert.ok(Math.abs(sum - 795_730_942.48) < 0.01);
+  const pos = positionsByCompany(rvi, companyMap);
+  assert.equal(pos.get("openai").fairValue, 74_998_783.71);
+  assert.ok(Math.abs(pos.get("databricks").fairValue - 108_745_219) < 1);
 });
 
 test("VCX 9/30 N-PORT: ties to net assets, Anthropic unchanged, OpenAI from the 8.8% exposure", () => {

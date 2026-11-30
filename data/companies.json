@@ -1104,6 +1104,12 @@
     },
     "polymarket": {
       "name": "Polymarket"
+    },
+    "whatnot": {
+      "name": "Whatnot"
+    },
+    "cognition": {
+      "name": "Cognition"
     }
   }
 }

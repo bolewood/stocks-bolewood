@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.0.0",
+  "ticker": "RVI",
+  "name": "Robinhood Ventures Fund I",
+  "vehicleType": "closed-end-fund",
+  "yahooSymbol": "RVI",
+  "premiumMode": "market",
+  "weightBasis": "net-assets",
+  "measurementDate": "2026-09-30",
+  "publicationDate": "2026-11-24",
+  "accession": "0001193125-26-475951",
+  "sourceLabel": "N-PORT-P + N-CSRS",
+  "shortSource": "N-PORT",
+  "navAsOf": "2026-09-30",
+  "navPerShare": 29.204120218525087,
+  "netAssets": 795730942.48,
+  "sharesOutstanding": 27247215,
+  "unknownDilution": false,
+  "note": "Sept 30, 2026 N-PORT-P and semi-annual N-CSRS. Net assets $795,730,942.48; 27,247,215 shares; NAV $29.20. No share issuance, redemptions or distributions in the period. New in Q3: Crusoe, Whatnot, Cognition and Erebor, funded from the money-market fund. The N-CSRS reports no subsequent events.",
+  "sources": [
+    {
+      "fields": [
+        "netAssets",
+        "lines"
+      ],
+      "sourceClass": "primary",
+      "issuer": "Robinhood Ventures Fund I",
+      "filingType": "NPORT-P",
+      "accession": "0001193125-26-475951",
+      "url": "https://www.sec.gov/Archives/edgar/data/2085091/000119312526475951/primary_doc.xml",
+      "measurementDate": "2026-09-30",
+      "publicationDate": "2026-11-24",
+      "section": "Schedule of investments"
+    },
+    {
+      "fields": [
+        "sharesOutstanding",
+        "navPerShare"
+      ],
+      "sourceClass": "primary",
+      "issuer": "Robinhood Ventures Fund I",
+      "filingType": "N-CSRS",
+      "accession": "0002085091-26-000018",
+      "url": "https://www.sec.gov/Archives/edgar/data/2085091/000208509126000018/rvi-nxcsr93026rollforwardx.htm",
+      "measurementDate": "2026-09-30",
+      "publicationDate": "2026-11-24",
+      "section": "Statement of assets and liabilities"
+    }
+  ],
+  "lines": [
+    {
+      "companyId": "crusoe",
+      "fairValue": 25000432.63,
+      "role": "holding",
+      "label": "Series F preferred",
+      "note": "New in Q3."
+    },
+    {
+      "companyId": "databricks",
+      "fairValue": 42166498.0,
+      "role": "holding",
+      "label": "Series K preferred"
+    },
+    {
+      "companyId": "databricks",
+      "fairValue": 66578721.0,
+      "role": "holding",
+      "label": "Series L preferred"
+    },
+    {
+      "companyId": "elevenlabs",
+      "fairValue": 39761792.76,
+      "role": "holding",
+      "label": "Series D-1 preferred"
+    },
+    {
+      "companyId": "money-market",
+      "fairValue": 125098968.16,
+      "role": "cash",
+      "label": "First American Government Obligations Fund"
+    },
+    {
+      "companyId": "mercor",
+      "fairValue": 89121112.5,
+      "role": "holding",
+      "label": "Series C preferred",
+      "note": "Marked up 1.67\u00d7 vs June 30."
+    },
+    {
+      "companyId": "openai",
+      "fairValue": 74998783.71,
+      "role": "holding",
+      "label": "Class A common"
+    },
+    {
+      "companyId": "oura",
+      "fairValue": 26829375.71,
+      "role": "holding",
+      "label": "Series E preferred"
+    },
+    {
+      "companyId": "ramp",
+      "fairValue": 13998262.6,
+      "role": "holding",
+      "label": "Class A common"
+    },
+    {
+      "companyId": "ramp",
+      "fairValue": 19696087.5,
+      "role": "holding",
+      "label": "Series E-3 preferred"
+    },
+    {
+      "companyId": "revolut",
+      "fairValue": 71875795.0,
+      "role": "holding",
+      "label": "Ordinary shares",
+      "note": "Marked up 1.44\u00d7 vs June 30."
+    },
+    {
+      "companyId": "spacex",
+      "fairValue": 7543000.0,
+      "role": "holding",
+      "label": "Class A common, public",
+      "note": "Listed (SPCX); filed fair value at Sept 30."
+    },
+    {
+      "companyId": "stripe",
+      "fairValue": 29752713.32,
+      "role": "holding",
+      "label": "Class B common"
+    },
+    {
+      "companyId": "whatnot",
+      "fairValue": 29999090.88,
+      "role": "holding",
+      "label": "Series G preferred",
+      "note": "New in Q3."
+    },
+    {
+      "companyId": "airwallex",
+      "fairValue": 32053992.79,
+      "role": "holding",
+      "label": "Series G preferred"
+    },
+    {
+      "companyId": "boom",
+      "fairValue": 25290527.02,
+      "role": "holding",
+      "label": "Series B-1 preferred"
+    },
+    {
+      "companyId": "canva",
+      "fairValue": 24999928.18,
+      "role": "holding",
+      "label": "Class A common"
+    },
+    {
+      "companyId": "cognition",
+      "fairValue": 8000005.28,
+      "role": "holding",
+      "label": "Series E preferred",
+      "note": "New in Q3."
+    },
+    {
+      "companyId": "erebor",
+      "fairValue": 46862282.28,
+      "role": "holding",
+      "label": "Series B-2 preferred",
+      "note": "New in Q3."
+    },
+    {
+      "companyId": "other-net-assets",
+      "fairValue": -3896426.84,
+      "role": "liability",
+      "label": "Liabilities less other assets"
+    }
+  ]
+}
