@@ -923,7 +923,7 @@ function BasisPills({ anth, oai, anthLeg, oaiLeg }) {
           {anthLeg?.roundPriceIsScaled ? (
             <span
               style={styles.secondaryPill}
-              title="VCX files no Anthropic per-share price or share count. Per-share mark inferred as Series G-1 $259.14 (S-1 p. F-47) × 2.2729709, VCX's common March 31 → June 30 lot multiple ≈ $589.02 per pre-split unit, the Series H-1 price ($589.0095) within rounding."
+              title="VCX files no Anthropic per-share price or share count. Per-share mark inferred as Series G-1 $259.14 (S-1 p. F-47) × 2.2729709, VCX's common March 31 → June 30 lot multiple ≈ $589.02 per pre-split unit, the Series H-1 price ($589.0095) within rounding. The lots are unchanged at September 30."
             >
               EST. ROUND PPS
             </span>

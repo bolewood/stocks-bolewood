@@ -1,4 +1,17 @@
-# Source changes — November 19, 2026 (Anthropic IPO priced at $83, 424B4), November 18, 2026 (VCX Anthropic mark correction), November 16, 2026 (DXYZ 9/30 roll), November 10, 2026 (methodology 1.4.0), October 26, 2026 (1.3.0) & September 5, 2026 (1.2.0)
+# Source changes — November 30, 2026 (VCX 9/30), November 19, 2026 (Anthropic IPO priced at $83, 424B4), November 18, 2026 (VCX Anthropic mark correction), November 16, 2026 (DXYZ 9/30 roll), November 10, 2026 (methodology 1.4.0), October 26, 2026 (1.3.0) & September 5, 2026 (1.2.0)
+
+## VCX September 30, 2026 — NPORT-P and semi-annual N-CSRS — November 30, 2026
+
+NPORT-P [`0001867090-26-000135`](https://www.sec.gov/Archives/edgar/data/1867090/000186709026000135/xslFormNPORT-P_X01/primary_doc.xml) and N-CSRS [`0001999371-26-026416`](https://www.sec.gov/Archives/edgar/data/1867090/000199937126026416/vcx-ncsrs_093026.htm), both filed Nov 27, 2026. The N-CSRS is the semi-annual report for April 1 – Sept 30; the fiscal year still ends March 31.
+
+| Record | Evidence | Change & superseded figure |
+| --- | --- | --- |
+| `wrappers/VCX.shareCount` | N-CSRS p. 9; Note 4; NPORT B.6 | 36,247,380 (450,242 ATM shares in September at $30.70). **Supersedes** 35,797,138. |
+| `wrappers/VCX.filedNetAssets` / `filedNavPerShare` | NPORT Part B; N-CSRS p. 9 | $809,498,666.89 / $22.33. **Supersedes** $776,968,361.92 / $21.70. |
+| `wrappers/VCX.anthropic` | NPORT schedule; N-CSRS p. 8, Note 11 | $173,628,474 unchanged (SaxeCap VIII + AI Access 12; cost unchanged). As-of moves to Sept 30; mark unchanged (Series H-1). |
+| `wrappers/VCX.openai` | N-CSRS p. 8; NPORT schedule | $71,235,882.69 = 8.8% × net assets, via AI-LLM, LLC ($74,505,000). **Supersedes** $84,162,466 (Quiet OA Access + HOF Capital AP Growth, both gone). |
+| `books/VCX` (new 9/30 column) | NPORT Parts B–C; N-CSRS p. 9 | 73 lines → 44 rows; ties to net assets. |
+
 
 ## Anthropic IPO priced at $83 — 424B4 and pricing FWP — November 19, 2026
 

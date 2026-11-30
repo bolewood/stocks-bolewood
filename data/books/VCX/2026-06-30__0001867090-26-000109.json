@@ -11,19 +11,12 @@
   "accession": "0001867090-26-000109",
   "sourceLabel": "N-PORT-P",
   "shortSource": "N-PORT",
-  "pendingFiling": {
-    "form": "NPORT-P",
-    "periodEnd": "2026-09-30",
-    "dueBy": "2026-11-29",
-    "cik": "1867090",
-    "note": "Q3 N-PORT due by Nov 29."
-  },
   "navAsOf": "2026-06-30",
   "navPerShare": 21.70476203768022,
   "netAssets": 776968361.92,
   "sharesOutstanding": 35797138,
   "unknownDilution": false,
-  "note": "June 30, 2026 N-PORT-P net assets. Dollars are the lots used by the VCX NAV page, including the plug that forces the column to sum to net assets. Share count is the March 31 N-CSR/A figure, unchanged because April–June sales and redemptions were zero.",
+  "note": "June 30, 2026 N-PORT-P net assets. Dollars are the lots used by the VCX NAV page, including the plug that forces the column to sum to net assets. Share count is the March 31 N-CSR/A figure, unchanged because April\u2013June sales and redemptions were zero.",
   "sources": [
     {
       "fields": [

@@ -2,6 +2,14 @@
 
 Typed entries: **Data update** · **Correction** · **Methodology change** · **Schema change**.
 
+## [1.4.0] - 2026-11-30 (data update: VCX September 30)
+
+### Data update
+- `books/VCX/2026-09-30__0001867090-26-000135.json`: NPORT-P `0001867090-26-000135` and N-CSRS `0001999371-26-026416` (both filed 2026-11-27). Net assets $809,498,666.89; 36,247,380 shares; NAV $22.33. Lines sum to net assets; other assets less liabilities $5,708,147.29 is from NPORT total assets/liabilities and matches the N-CSRS balance sheet. `unknownDilution` true (ATM sales after Sept 30 are not reported). The June 30 book's `pendingFiling` is removed.
+- `wrappers/VCX.json`: `shareCount` 36,247,380 (was 35,797,138), `filedNetAssets` $809,498,666.89, `filedNavPerShare` 22.3326. Anthropic `reportedFairValue` unchanged at $173,628,474, now as of Sept 30 (same mark). OpenAI `reportedFairValue` $71,235,882.69 = 8.8% × net assets (was $84,162,466); confidence low.
+- `companies.json`: `us-treasury-bill`, `wild-canyons`, `nscale`, `span`, `polymarket`.
+- Reference expected results: only VCX rows change, in all four files.
+
 ## [1.4.0] - 2026-11-19 (data update: Anthropic IPO priced)
 
 ### Data update
