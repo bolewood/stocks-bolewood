@@ -106,7 +106,7 @@ export default function VCXNAVFinder() {
     SHARE_DENOMINATED.reduce((acc, p) => ({ ...acc, [p.name]: p.mark_pps }), {})
   );
   const [vcxShares, setVcxShares] = useState(VCX_SHARES_OUTSTANDING_M);
-  const [vcxPrice, setVcxPrice] = useState(40.0); // 2026-08-19; live-fetched on load
+  const [vcxPrice, setVcxPrice] = useState(16.06); // 2026-11-30 close; live-fetched on load
   const [priceSource, setPriceSource] = useState("default");
   // Live Nasdaq ANT quote from /api/prices (absent until a guarded listed quote exists).
   const [antPrice, setAntPrice] = useState(null);
@@ -308,7 +308,7 @@ export default function VCXNAVFinder() {
           VCX <span style={styles.titleAccent}>NAV Finder</span>
         </h1>
         <p style={styles.subtitle} className="vcx-subtitle">
-          VCX is a closed-end fund holding stakes in private companies (Anthropic, Databricks, OpenAI, SpaceX, etc.). It listed on the NYSE on March 19, 2026 and currently trades at a steep premium to its underlying net asset value. This tool lets you mark each holding to a current secondary-market price so you can estimate what VCX is actually worth per share. Inputs default to the September 30, 2026 NPORT-P and semi-annual report (filed November 27, 2026); override using current data or your own estimates. Anthropic now trades on Nasdaq as ANT, so its line can follow the live price.
+          VCX is a closed-end fund holding stakes in private companies (Anthropic, Databricks, OpenAI, SpaceX, etc.). It listed on the NYSE on March 19, 2026 at a steep premium to its net asset value; by late November 2026 it traded below its last reported NAV. This tool lets you mark each holding to a current secondary-market price so you can estimate what VCX is actually worth per share. Inputs default to the September 30, 2026 NPORT-P and semi-annual report (filed November 27, 2026); override using current data or your own estimates. Anthropic now trades on Nasdaq as ANT, so its line can follow the live price.
         </p>
       </div>
 
@@ -318,7 +318,7 @@ export default function VCXNAVFinder() {
           <li style={{ marginBottom: 6 }}>The fund holds three buckets of assets: private-company shares (Box 1), SPV/SAFE/convertible positions (Box 2), and a mix of public stock, fixed income, cash and liabilities (Box 3).</li>
           <li style={{ marginBottom: 6 }}>Update price-per-share for Box 1 holdings and MOIC multipliers for Box 2/3. Defaults are the September 30, 2026 NPORT-P marks.</li>
           <li style={{ marginBottom: 6 }}>Try the preset buttons: mark Anthropic to the live ANT price, or see an &quot;everything-doubles&quot; scenario.</li>
-          <li>The grand total at the bottom shows estimated NAV per share and the implied premium vs. the current VCX market price.</li>
+          <li>The grand total at the bottom shows estimated NAV per share and the implied premium or discount vs. the current VCX market price.</li>
         </ol>
       </div>
       <div style={styles.controls} className="vcx-controls">
@@ -396,7 +396,7 @@ export default function VCXNAVFinder() {
           <h3 style={{ ...styles.sectionTitle, fontSize: "16px", margin: 0 }}>About the share count</h3>
         </div>
         <div style={styles.issuanceMeta}>
-          The default share count of <strong>36,247,380</strong> is the September 30, 2026 figure from the semi-annual report (N-CSRS, Statement of Assets and Liabilities, p. 9). It is the audited 35,797,138 at March 31 plus <strong>450,242 shares sold in September</strong> through a Jefferies at-the-market program (agreement dated September 9, 2026, under a $1B shelf effective September 10) at a $30.70 weighted average, raising $13.8M; selling above NAV added about $0.11 to NAV per share. There were no repurchases, redemptions or distributions. ATM sales after September 30 are not yet reported, so the current count may be higher. Separately, the affiliated Fundrise Real Estate Interval Fund sold VCX shares under Form 144 in August (353,788 and 202,915 shares); those sales move existing shares and do not change the count.
+          The default share count of <strong>36,247,380</strong> is the September 30, 2026 figure from the semi-annual report (N-CSRS, Statement of Assets and Liabilities, p. 9). It is the audited 35,797,138 at March 31 plus <strong>450,242 shares sold in September</strong> through a Jefferies at-the-market program (agreement dated September 9, 2026, under a $1B shelf effective September 10) at a $30.70 weighted average, raising $13.8M; selling above NAV added about $0.11 to NAV per share. With VCX trading below NAV since then, an ATM sale would now dilute NAV per share, so further sales are less likely. There were no repurchases, redemptions or distributions. ATM sales after September 30 are not yet reported, so the current count may be higher. Separately, the affiliated Fundrise Real Estate Interval Fund sold VCX shares under Form 144 in August (353,788 and 202,915 shares); those sales move existing shares and do not change the count.
         </div>
       </div>
 

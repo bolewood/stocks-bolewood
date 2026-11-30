@@ -7,7 +7,7 @@
   "wrapperType": "closed-end-fund",
   "denominatorType": "market-cap",
   "confidence": "medium",
-  "note": "Trades at a large premium to NAV. Denominator is market cap, not NAV. Lockup expiration accelerated; shares freely tradeable as of Aug 14, 2026. Since Sept 9, 2026 the fund can issue shares through a Jefferies at-the-market program under a $1B shelf.",
+  "note": "Listed at a large premium to NAV; by late November 2026 it traded below its Sept 30 NAV. Denominator is market cap, not NAV. Lockup expiration accelerated; shares freely tradeable as of Aug 14, 2026. Since Sept 9, 2026 the fund can issue shares through a Jefferies at-the-market program under a $1B shelf.",
   "shareCount": {
     "value": 36247380,
     "asOf": "2026-09-30",
