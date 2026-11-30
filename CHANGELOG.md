@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.24.2.0] — 2026-11-30
+
+- `/book`: PWRL rolls to September 30, 2026, its fiscal year end. Net assets are $718.5M from the N-PORT-P (`0002052053-26-000008`). NAV is $16.65, up from $16.21 at June 30, per the Nov 30 424B3 and results release. Company fair values come from the 424B3 portfolio table: 19 companies, $666.5M. New: Atoms (CSS Solutions) $33.4M and Stoke Space $19.9M. Figma exited. OpenAI rose to $101.1M from $46.9M, and Kalshi to $66.6M from $37.9M. SpaceX fell to $147.0M from $189.5M after sales. The share count is still net assets ÷ NAV until the audited N-CSR prints it.
+
 ## [0.24.1.0] — 2026-11-30
 
 - `/book`: RVI rolls to its September 30, 2026 filings (NPORT-P `0001193125-26-475951` and semi-annual N-CSRS `0002085091-26-000018`, filed Nov 24). Net assets $795.7M, 27,247,215 shares, NAV $29.20 (was $25.02 at June 30). No share issuance or redemptions. New positions: Crusoe, Whatnot, Cognition and Erebor, funded from the money-market fund ($220.1M → $125.1M). Revolut marked up 1.44× and Mercor 1.67×.

@@ -2,6 +2,16 @@
 
 Typed entries: **Data update** · **Correction** · **Methodology change** · **Schema change**.
 
+## [1.4.0] - 2026-11-30 (data update: PWRL September 30)
+
+### Data update
+- `books/PWRL/2026-09-30__0002052053-26-000008.json`:
+  - net assets $718,487,556 (N-PORT-P);
+  - NAV $16.65 and company lines from 424B3 `0001213900-26-124625` (Current Portfolio, Sept 30);
+  - other net assets $51,996,896 (7.24%);
+  - shares 43,152,406 = net assets ÷ NAV.
+- `companies.json`: `atoms`, `stoke-space`.
+
 ## [1.4.0] - 2026-11-30 (data update: RVI September 30; PIIVX removed)
 
 ### Data update
