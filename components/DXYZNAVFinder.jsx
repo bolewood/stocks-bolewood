@@ -497,7 +497,7 @@ export default function DXYZNAVFinder() {
         </ol>
       </div>
 
-      <DXYZChartWall />
+      <DXYZChartWall calc={calc} netAssets={atmBridge.proFormaAssets} shares={effectiveShares} price={dxyzPrice} priceOk={priceOk} priceChip={priceChip} />
 
       <div style={styles.controls} className="vcx-controls">
         <div style={styles.controlGroup}>
@@ -1186,6 +1186,7 @@ export default function DXYZNAVFinder() {
       <div style={styles.footer}>
         <div><strong>Changelog:</strong></div>
         <div style={{ marginBottom: "16px" }}>
+          • <strong>December 1, 2026</strong> — The portfolio map now follows the calculator (ledger values, live ANT/SPCX, ATM bridge) instead of the Oct 1 snapshot, and adds a Per $100 of DXYZ toggle: what $100 at the current DXYZ price buys, position by position. The total equals NAV ÷ price × 100.<br />
           • <strong>November 19, 2026</strong> — Anthropic priced its IPO at $83.00 on Nov 18 (pricing FWP and 424B4), above the $70–$78 range; added an IPO-price preset. Implied EV now uses the 424B4 fully diluted count (18,137,587,875 at $83). The 9/30 mark of $99.17 is ≈$1.80T on that count.<br />
           • <strong>November 16, 2026</strong> — Baseline rolled to the September 30, 2026 NPORT-P (accession 0000894189-26-030445) and the 424B3 Supplement No. 2 (0001575872-26-000797), both filed Nov 16: printed NAV $38.32, net assets $1,826,366,694, 47,657,338 shares (no Q3 ATM sales). Anthropic marks at ${ANTH_MARK.toFixed(2)} per ANT share (386,088 pre-split units = 3,860,880 ANT; $382.9M, 20.96% of net assets) and is now entered per ANT share; ΔNAV ≈ ${ANTHROPIC_NAV_SENS.toFixed(3)} per $1, break-even ${ANTH_MARK.toFixed(2)}. Share bases are S-1/A No. 2 (fully diluted 18,013.0M at $74, replacing the S-1&apos;s 1,778.4M pre-split basis; outstanding 13,086.7M). The sleeve follows the listed ANT price once it trades, with a Class N / lock-up discount input (default 0). OpenAI Goanna 26E re-marks to ${markPerUnit(OPENAI_EQUITY_SPV).toFixed(2)} on 269,016 units, which now include the August lot; the $688.49 August entry proxy is retired and the proxy now prices the Oct 13 $25.0M Series D. Q3 deployments (Fluidstack, Boom SAFE, EnduroSat, Tenstorrent, Synchron, Erebor) are in the schedule; the five Oct deals ($112.0M) are added at cost from cash. SpaceX adds 109,525 directly held Class A shares from an in-kind SPV distribution (not a purchase). The ATM bridge re-bases on 9/30 and adds the management fee on gross assets, other expenses (default 0) and money-market interest (3.78%). Price feed fix: the page showed $32.97 (an Aug 19 hardcoded fallback) on 10/29 while DXYZ traded near $27; the price now carries its quote time and falls back visibly to the last completed close.<br />
           • <strong>November 10, 2026</strong> — Anthropic&apos;s S-1/A No. 2 (accession 0001628280-26-072484) sets an estimated $70.00–$78.00 range. Added IPO-range presets for the Anthropic PPS ($700 / $740 / $780 per pre-split unit) and the midpoint-vs-NAV-mark ratio (74 ÷ 61.04 = 1.212×; the sleeve re-marks to 386,088 × $740 = $285.7M from $235.7M filed). Implied EV now uses the S-1/A No. 2 fully diluted count (p. 24) and names its basis. The NAV ledger is unchanged.<br />

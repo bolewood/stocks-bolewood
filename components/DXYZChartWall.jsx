@@ -1,37 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { buildMapTiles } from "../lib/dxyzMap.mjs";
+import { CHART_META, CHART_CAPTURED } from "../lib/dxyzChartMeta.mjs";
+import { FILED } from "../lib/dxyzAtm.mjs";
 
-// Snapshot of default DXYZ marks plus Notice.co 2Y charts captured Oct 1, 2026.
-// Position dollars do not follow the calculator sliders.
-
-const POSITIONS = [
-  { k: "anthropic", n: "Anthropic", v: 235.7, c: 2035.82, s: "AI lab" },
-  { k: "openai", n: "OpenAI", v: 192.7, c: 249.98, s: "AI lab", note: "Incl. $150M Aug lot at cost + PPUs" },
-  { k: "spacex", n: "SpaceX", v: 152.9, c: 522.89, s: "Space · public since June" },
-  { k: "openevidence", n: "OpenEvidence", v: 34.9, c: 1693.54, s: "AI app" },
-  { k: "shieldai", n: "Shield AI", v: 30.1, c: 287.35, s: "Defense" },
-  { k: "databricks", n: "Databricks", v: 19.6, c: 193.75, s: "AI infra" },
-  { k: "revolut", n: "Revolut", v: 16.6, c: 196.06, s: "Fintech" },
-  { k: "chaos", n: "CHAOS Industries", v: 15.7, c: 49.14, s: "Defense", note: "History starts mid-2025" },
-  { k: "hermeus", n: "Hermeus", v: 15.0, c: 124.47, s: "Aerospace" },
-  { k: "beast", n: "Beast Industries", v: 15.0, c: null, s: "Consumer" },
-  { k: "mercury", n: "Mercury", v: 15.0, c: 127.59, s: "Fintech" },
-  { k: "fluidstack", n: "Fluidstack", v: 15.0, c: 807.72, s: "AI infra", note: "History starts early 2025" },
-  { k: "tenstorrent", n: "Tenstorrent", v: 12.5, c: 43.05, s: "AI chips" },
-  { k: "ferox", n: "Ferox Games", v: 11.3, c: null, s: "Gaming" },
-  { k: "skild", n: "Skild AI", v: 11.1, c: 799.86, s: "Robotics" },
-  { k: "boom", n: "Boom", v: 4.0, c: -97.55, s: "Aerospace", note: "Likely share-basis break, not a real −97%" },
-  { k: "chime", n: "Chime", v: 1.2, c: 3.37, s: "Fintech · public" },
-  { k: "discord", n: "Discord", v: 0.79, c: 16.54, s: "Consumer" },
-  { k: "klarna", n: "Klarna", v: 0.75, c: -60.16, s: "Fintech · public" },
-  { k: "flexport", n: "Flexport", v: 0.086, c: -8.71, s: "Logistics" },
-];
-
-const EXTRA = [
-  { k: "cash", n: "Cash", v: 770.7, c: null, s: "Money market", cash: true },
-  { k: "tail", n: "Long-tail privates", v: 49.1, c: null, s: "Unnamed lots", cash: true },
-];
+// Portfolio map + Notice.co chart wall. Tile values come from the calculator's
+// ledger (lib/dxyzMap.mjs), so the PPS/MOIC sliders, live ANT/SPCX and the ATM
+// bridge all resize them. Colors and charts are a dated Oct 1, 2026 capture.
 
 const fmtM = (v) => (v >= 10 ? `$${v.toFixed(0)}M` : v >= 1 ? `$${v.toFixed(1)}M` : `$${(v * 1000).toFixed(0)}K`);
 const fmtC = (c) => (c == null ? "no chart" : `${c >= 0 ? "+" : "−"}${Math.abs(c).toLocaleString(undefined, { maximumFractionDigits: 0 })}%`);
@@ -91,32 +67,46 @@ function squarify(items, x, y, w, h) {
   return out;
 }
 
-export default function DXYZChartWall() {
+const fmtUsd = (v) => (v >= 0.995 ? `$${v.toFixed(2)}` : v >= 0.01 ? `${(v * 100).toFixed(0)}¢` : "<1¢");
+
+export default function DXYZChartWall({ calc, netAssets, shares, price, priceOk = true, priceChip = "" }) {
   const [open, setOpen] = useState(false);
   const [includeCash, setIncludeCash] = useState(false);
+  const [mode, setMode] = useState("fund");
   const treeRef = useRef(null);
 
-  const namedTotal = POSITIONS.reduce((a, p) => a + p.v, 0);
-  const charted = POSITIONS.filter((p) => p.c != null);
-  const up = charted.filter((p) => p.c > 0);
-  const upVal = up.reduce((a, p) => a + p.v, 0) / charted.reduce((a, p) => a + p.v, 0);
-  const top3 = POSITIONS.slice(0, 3).reduce((a, p) => a + p.v, 0);
+  const map = useMemo(() => buildMapTiles({ calc, netAssets, shares, price }), [calc, netAssets, shares, price]);
+  const perOk = map.perHundredTotal != null;
+  const per100 = mode === "per100" && perOk;
+
+  const namedM = map.namedTotal / 1e6;
+  const charted = map.named.filter((t) => CHART_META[t.name]?.c != null);
+  const up = charted.filter((t) => CHART_META[t.name].c > 0);
+  const chartedVal = charted.reduce((a, t) => a + t.value, 0);
+  const upVal = chartedVal > 0 ? up.reduce((a, t) => a + t.value, 0) / chartedVal : 0;
+  const top3 = map.named.slice(0, 3).reduce((a, t) => a + t.value, 0);
+  const estimated = Math.abs(map.nav - FILED.navPerShare) > 0.005;
+  const discount = map.price > 0 ? map.price / map.nav - 1 : null;
 
   useEffect(() => {
     const tree = treeRef.current;
     if (!open || !tree) return undefined;
     const draw = () => {
-      const items = [...POSITIONS, ...(includeCash ? EXTRA : [])].sort((a, b) => b.v - a.v);
+      const items = [...map.named, ...(includeCash ? map.extra : [])]
+        .filter((t) => t.value > 0)
+        .map((t) => ({ ...t, v: t.value, meta: CHART_META[t.name] }))
+        .sort((a, b) => b.v - a.v);
       const width = tree.clientWidth;
       const height = tree.clientHeight;
-      if (width < 10 || height < 10) return;
+      if (width < 10 || height < 10 || !items.length) return;
       const total = items.reduce((a, i) => a + i.v, 0);
       tree.replaceChildren();
       squarify(items, 0, 0, width, height).forEach((tile) => {
-        const link = document.createElement("a");
+        const link = document.createElement(tile.meta ? "a" : "div");
         link.className = "dxyz-wall-tile";
-        link.href = `#c-${tile.k}`;
-        const [token, ink] = band(tile.c);
+        if (tile.meta) link.href = `#c-${tile.meta.k}`;
+        const c = tile.meta ? tile.meta.c : null;
+        const [token, ink] = band(c);
         link.style.left = `${tile.x}px`;
         link.style.top = `${tile.y}px`;
         link.style.width = `${tile.w}px`;
@@ -129,18 +119,21 @@ export default function DXYZChartWall() {
         const name = document.createElement("span");
         name.className = "n";
         name.style.fontSize = `${Math.max(11, Math.min(30, Math.sqrt(area) / 8))}px`;
-        name.textContent = tile.n;
+        name.textContent = tile.name;
+        const pct = `${((tile.v / total) * 100).toFixed(1)}%`;
+        const amount = per100 ? fmtUsd(tile.perHundred) : fmtM(tile.v / 1e6);
         const value = document.createElement("span");
         value.className = "v";
-        value.textContent = `${fmtM(tile.v)} · ${((tile.v / total) * 100).toFixed(1)}%`;
+        value.textContent = `${amount} · ${pct}`;
         link.append(name, value);
-        if (!tile.cash) {
+        const move = tile.cash ? "" : !tile.meta ? "added after Oct 1" : c == null ? "no chart" : `2Y ${fmtC(c)}`;
+        if (move) {
           const change = document.createElement("span");
           change.className = "c";
-          change.textContent = `2Y ${fmtC(tile.c)}`;
+          change.textContent = move;
           link.append(change);
         }
-        link.title = `${tile.n} — ${fmtM(tile.v)} (${((tile.v / total) * 100).toFixed(1)}%)${tile.cash ? "" : ` · 2Y ${fmtC(tile.c)}`}`;
+        link.title = `${tile.name} — ${fmtM(tile.v / 1e6)}${perOk ? ` · ${fmtUsd(tile.perHundred)} per $100 of DXYZ` : ""} (${pct})${move ? ` · ${move}` : ""}`;
         tree.append(link);
       });
     };
@@ -148,7 +141,7 @@ export default function DXYZChartWall() {
     const observer = new ResizeObserver(draw);
     observer.observe(tree);
     return () => observer.disconnect();
-  }, [open, includeCash]);
+  }, [open, includeCash, per100, perOk, map]);
 
   return (
     <details
@@ -156,47 +149,61 @@ export default function DXYZChartWall() {
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
       <summary>
-        <span className="dxyz-chart-acc-kicker">Snapshot</span>
-        <span className="dxyz-chart-acc-title">Holdings chart wall</span>
-        <span className="dxyz-chart-acc-meta">Oct 1, 2026 · default marks, not the sliders</span>
+        <span className="dxyz-chart-acc-kicker">Map</span>
+        <span className="dxyz-chart-acc-title">Portfolio map &amp; chart wall</span>
+        <span className="dxyz-chart-acc-meta">Follows the calculator · charts captured {CHART_CAPTURED}</span>
       </summary>
       {open && (
         <div className="dxyz-wall">
           <header>
-            <div className="eyebrow">Destiny Tech100 · NYSE: DXYZ · charts captured Oct 1, 2026</div>
+            <div className="eyebrow">Destiny Tech100 · NYSE: DXYZ · charts captured {CHART_CAPTURED}</div>
             <h2>Holdings, two years of price action</h2>
             <p className="lede">
-              Every named private position, sized by its mark on this calculator&apos;s default settings, with Notice.co&apos;s two-year price chart. The point is the overall shape, not the axis labels. Moving the PPS and MOIC sliders above does not resize these tiles.
+              Every named position, sized by its value on the calculator above. The PPS and MOIC inputs, live ANT and SPCX, and the ATM bridge all resize the tiles. Colors and charts are Notice.co&apos;s two-year view, captured {CHART_CAPTURED}; they do not update.
             </p>
             <div className="stats">
-              <span><b>{fmtM(namedTotal)}</b> in named positions</span>
+              <span><b>{fmtM(namedM)}</b> in named positions</span>
               <span><b>{up.length} of {charted.length}</b> charted names up over 2Y</span>
               <span><b>{Math.round(upVal * 100)}%</b> of charted value sits in names that rose</span>
-              <span><b>3</b> names = {Math.round((top3 / namedTotal) * 100)}% of positions</span>
+              <span><b>3</b> names = {map.namedTotal > 0 ? Math.round((top3 / map.namedTotal) * 100) : 0}% of positions</span>
             </div>
           </header>
 
           <section className="panel" aria-labelledby="dxyz-tree-h">
             <div className="panel-head">
               <h3 id="dxyz-tree-h">Portfolio map</h3>
-              <label className="toggle" htmlFor="dxyz-wall-cash">
-                <input
-                  id="dxyz-wall-cash"
-                  type="checkbox"
-                  checked={includeCash}
-                  onChange={(event) => setIncludeCash(event.target.checked)}
-                />
-                Include cash &amp; long tail
-              </label>
+              <div className="controls">
+                <div className="seg" role="radiogroup" aria-label="Tile values">
+                  <button type="button" role="radio" aria-checked={!per100} className={per100 ? "" : "on"} onClick={() => setMode("fund")}>Fund $M</button>
+                  <button type="button" role="radio" aria-checked={per100} className={per100 ? "on" : ""} disabled={!perOk} onClick={() => setMode("per100")}>Per $100 of DXYZ</button>
+                </div>
+                <label className="toggle" htmlFor="dxyz-wall-cash">
+                  <input
+                    id="dxyz-wall-cash"
+                    type="checkbox"
+                    checked={includeCash}
+                    onChange={(event) => setIncludeCash(event.target.checked)}
+                  />
+                  Include cash &amp; long tail
+                </label>
+              </div>
             </div>
+            {per100 && (
+              <p className="per100" data-testid="dxyz-map-per100">
+                <b>$100 of DXYZ at ${map.price.toFixed(2)}{priceOk ? "" : "*"} buys {fmtUsd(map.perHundredTotal)} of NAV.</b>{" "}
+                {estimated ? "Estimated" : "Filed"} NAV ${map.nav.toFixed(2)}/share · {discount < 0 ? `${Math.abs(discount * 100).toFixed(0)}% discount` : `${(discount * 100).toFixed(0)}% premium`}.
+                {!includeCash && ` Tiles show the ${fmtUsd(map.namedTotal * (map.perHundredTotal / map.netAssets))} in named positions; tick “Include cash & long tail” for the rest.`}
+                {!priceOk && ` *${priceChip}`}
+              </p>
+            )}
             <div
               id="dxyz-wall-tree"
               ref={treeRef}
               role="img"
-              aria-label="Treemap of DXYZ positions sized by value and colored by two-year price change"
+              aria-label={`Treemap of DXYZ positions sized by value${per100 ? ", labelled in dollars per $100 of DXYZ" : ""} and colored by two-year price change`}
             />
             <div className="legend">
-              <span>Tile size = position value · color = 2Y move on Notice</span>
+              <span>Tile size = position value{per100 ? " · labels = $ per $100 of DXYZ" : ""} · color = 2Y move on Notice ({CHART_CAPTURED})</span>
               <span><i className="sw dn3" />down &gt;50%</span>
               <span><i className="sw dn2" />down</span>
               <span><i className="sw up1" />0–50%</span>
@@ -210,29 +217,30 @@ export default function DXYZChartWall() {
           <section aria-labelledby="dxyz-grid-h">
             <h3 id="dxyz-grid-h">Two-year charts, largest position first</h3>
             <div className="grid">
-              {POSITIONS.map((position) => {
-                const cls = position.c == null ? "na" : position.c >= 0 ? "up" : "dn";
+              {map.named.filter((t) => CHART_META[t.name]).map((t) => {
+                const meta = CHART_META[t.name];
+                const cls = meta.c == null ? "na" : meta.c >= 0 ? "up" : "dn";
                 return (
-                  <article className="card" id={`c-${position.k}`} key={position.k}>
+                  <article className="card" id={`c-${meta.k}`} key={meta.k}>
                     <div className="card-top">
-                      <h4>{position.n}</h4>
-                      <span className={`chip ${cls}`}>{fmtC(position.c)}</span>
+                      <h4>{t.name}</h4>
+                      <span className={`chip ${cls}`}>{fmtC(meta.c)}</span>
                     </div>
                     <div className="meta">
-                      {fmtM(position.v)} · {((position.v / namedTotal) * 100).toFixed(1)}% of positions · {position.s}
+                      {fmtM(t.value / 1e6)} · {((t.value / map.namedTotal) * 100).toFixed(1)}% of positions{perOk ? ` · ${fmtUsd(t.perHundred)} per $100` : ""} · {meta.s}
                     </div>
-                    {position.c == null ? (
-                      <div className="chart empty">No Notice.co page. Beast and Ferox have none; Clarity blocked the browser.</div>
+                    {meta.c == null ? (
+                      <div className="chart empty">No Notice.co page. Beast and Ferox have none.</div>
                     ) : (
                       <div className="chart">
                         <img
-                          src={`/dxyz-charts/${position.k}.jpg`}
-                          alt={`${position.n} two-year price chart from Notice.co, captured Oct 1, 2026`}
+                          src={`/dxyz-charts/${meta.k}.jpg`}
+                          alt={`${t.name} two-year price chart from Notice.co, captured ${CHART_CAPTURED}`}
                           loading="lazy"
                         />
                       </div>
                     )}
-                    {position.note ? <p className="note">{position.note}</p> : null}
+                    {meta.note ? <p className="note">{meta.note}</p> : null}
                   </article>
                 );
               })}
@@ -240,8 +248,9 @@ export default function DXYZChartWall() {
           </section>
 
           <footer>
-            <p>This wall is a dated capture (Oct 1, 2026) and does not reflect the September 30 roll above; its tile weights use the June 30 baseline. Position values were this page&apos;s default marks at the time (June 30, 2026 N-CSRS baseline, live SPCX for SpaceX at the time of the snapshot). OpenAI combines the June equity lot ($35.0M), the Aug 13 purchase at cost ($150.0M) and PPUs ($7.7M). Fluidstack and the Boom SAFE are held at cost.</p>
-            <p>Charts are Notice.co&apos;s 2Y view, screenshotted Oct 1, 2026. Notice prices are algorithmic estimates from secondary and reference data. The percent on each card is the change Notice shows over the visible window. Fluidstack and CHAOS histories start partway through the two years. Beast Industries and Ferox Games have no Notice page.</p>
+            <p>Tile values are the calculator&apos;s current ledger: the September 30 NPORT holdings at your PPS/MOIC inputs, live SPCX and ANT, post-9/30 deals at cost, and the ATM bridge. Tiles sum to net assets. &quot;Cash &amp; other net assets&quot; is the money market (less post-9/30 deal cost), other assets less liabilities, and the bridge&apos;s modeled ATM proceeds, fees and interest. OpenAI combines the equity SPV (including the Aug 13 lot), the Oct 13 Series D lot and PPUs.</p>
+            <p>Per $100 of DXYZ = position value ÷ shares outstanding ÷ DXYZ price × 100, using the same shares and price as the bottom bar, so the total equals NAV ÷ price × 100. At a discount it is more than $100; at a premium, less.</p>
+            <p>Charts are Notice.co&apos;s 2Y view, screenshotted {CHART_CAPTURED}. Notice prices are algorithmic estimates from secondary and reference data. The percent on each card is the change Notice shows over the visible window. Fluidstack and CHAOS histories start partway through the two years. Beast Industries and Ferox Games have no Notice page. Positions bought after the capture (Erebor, EnduroSat, Synchron, and the post-9/30 deals) are grey with no chart.</p>
             <p>Boom&apos;s cliff in early 2026 is probably a share-basis change (recap or new share class) in Notice&apos;s series rather than a 97% loss. Treat that chart with caution.</p>
           </footer>
         </div>
@@ -348,6 +357,14 @@ const WALL_CSS = `
   gap: 12px;
 }
 .dxyz-wall .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.dxyz-wall .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.dxyz-wall .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.dxyz-wall .seg button { font: inherit; font-size: 13px; padding: 5px 10px; border: 0; background: var(--surface); color: var(--muted); cursor: pointer; }
+.dxyz-wall .seg button + button { border-left: 1px solid var(--line); }
+.dxyz-wall .seg button.on { background: var(--ink); color: #fff; }
+.dxyz-wall .seg button:disabled { opacity: 0.5; cursor: not-allowed; }
+.dxyz-wall .per100 { margin: 0; font-size: 14px; color: var(--muted); }
+.dxyz-wall .per100 b { color: var(--ink); }
 .dxyz-wall .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
 .dxyz-wall .toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
 .dxyz-wall .legend {

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.25.0.0] — 2026-12-01
+
+- `/dxyz` portfolio map follows the calculator. Tiles are built from the NAV ledger (`lib/dxyzMap.mjs`), so the PPS and MOIC inputs, live ANT and SPCX, the post-9/30 deals and the ATM bridge all resize them. Before, it was a hard-coded Oct 1 snapshot (June 30 baseline: Anthropic $236M, cash $771M). Tiles sum to the bridge's pro forma net assets. New toggle: **Fund $M / Per $100 of DXYZ**. Per-$100 value = position ÷ shares ÷ DXYZ price × 100, using the bottom bar's shares and price, so the total equals NAV ÷ price × 100 (e.g. "$100 of DXYZ at $25.84 buys $150.96 of NAV"). OpenAI combines the equity SPV, the Oct 13 Series D lot and PPUs. Positions added after the Oct 1 chart capture show grey with no chart. Notice.co colors and charts stay a dated Oct 1 layer (`lib/dxyzChartMeta.mjs`).
+
 ## [0.24.2.0] — 2026-11-30
 
 - `/book`: PWRL rolls to September 30, 2026, its fiscal year end. Net assets are $718.5M from the N-PORT-P (`0002052053-26-000008`). NAV is $16.65, up from $16.21 at June 30, per the Nov 30 424B3 and results release. Company fair values come from the 424B3 portfolio table: 19 companies, $666.5M. New: Atoms (CSS Solutions) $33.4M and Stoke Space $19.9M. Figma exited. OpenAI rose to $101.1M from $46.9M, and Kalshi to $66.6M from $37.9M. SpaceX fell to $147.0M from $189.5M after sales. The share count is still net assets ÷ NAV until the audited N-CSR prints it.
