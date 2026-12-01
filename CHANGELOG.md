@@ -2,7 +2,7 @@
 
 ## [0.25.1.1] — 2026-12-01
 
-- `/dxyz` map footer and card note: Ferox Games B.V. (formerly Get Wrecked B.V.) is General Intuition's earlier Dutch entity, per PitchBook. This replaces the "destiny.xyz calls it" hedge. Copy only.
+- `/dxyz` map footer and card note: Ferox Games B.V. (formerly Get Wrecked B.V.) is General Intuition's earlier Dutch entity, per PitchBook. The footer also cites the Medal spin-out (TechCrunch, Oct 16, 2025). This replaces the "destiny.xyz calls it" hedge. Copy only.
 
 ## [0.25.1.0] — 2026-12-01
 
