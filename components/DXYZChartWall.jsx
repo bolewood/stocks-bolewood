@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { buildMapTiles } from "../lib/dxyzMap.mjs";
 import { CHART_META, CHART_CAPTURED } from "../lib/dxyzChartMeta.mjs";
 import { FILED } from "../lib/dxyzAtm.mjs";
+import { calculateDxyzNav } from "../lib/dxyzNav.mjs";
 
 // Portfolio map + Notice.co chart wall. Tile values come from the calculator's
 // ledger (lib/dxyzMap.mjs), so the PPS/MOIC sliders, live ANT/SPCX and the ATM
@@ -67,17 +68,23 @@ function squarify(items, x, y, w, h) {
   return out;
 }
 
+// Sept 30 filed book at filed marks: the basis destiny.xyz's Top 10 uses.
+const REPORTED = buildMapTiles({ calc: calculateDxyzNav({ includeSubsequent: false }), shares: FILED.sharesOutstanding, price: 0 });
+const baseHeight = () => Math.min(560, Math.max(360, window.innerWidth * 0.52));
+
 const fmtUsd = (v) => (v >= 0.995 ? `$${v.toFixed(2)}` : v >= 0.01 ? `${(v * 100).toFixed(0)}¢` : "<1¢");
 
 export default function DXYZChartWall({ calc, netAssets, shares, price, priceOk = true, priceChip = "" }) {
   const [open, setOpen] = useState(false);
-  const [includeCash, setIncludeCash] = useState(false);
-  const [mode, setMode] = useState("fund");
+  const [includeCash, setIncludeCash] = useState(true);
+  const [mode, setMode] = useState("reported");
   const treeRef = useRef(null);
 
   const map = useMemo(() => buildMapTiles({ calc, netAssets, shares, price }), [calc, netAssets, shares, price]);
   const perOk = map.perHundredTotal != null;
   const per100 = mode === "per100" && perOk;
+  const anthNow = map.named.find((t) => t.name === "Anthropic");
+  const anthFiled = REPORTED.named.find((t) => t.name === "Anthropic");
 
   const namedM = map.namedTotal / 1e6;
   const charted = map.named.filter((t) => CHART_META[t.name]?.c != null);
@@ -92,14 +99,19 @@ export default function DXYZChartWall({ calc, netAssets, shares, price, priceOk 
     const tree = treeRef.current;
     if (!open || !tree) return undefined;
     const draw = () => {
-      const items = [...map.named, ...(includeCash ? map.extra : [])]
+      const src = per100 ? map : REPORTED;
+      const items = [...src.named, ...(includeCash ? src.extra : [])]
         .filter((t) => t.value > 0)
         .map((t) => ({ ...t, v: t.value, meta: CHART_META[t.name] }))
         .sort((a, b) => b.v - a.v);
       const width = tree.clientWidth;
-      const height = tree.clientHeight;
+      const base = baseHeight();
+      // Per $100: map area is drawn to scale against $100 (the dashed line).
+      const shownPer = per100 ? items.reduce((a, i) => a + i.perHundred, 0) : 100;
+      const scale = per100 ? Math.min(Math.max(shownPer / 100, 0.2), 3) : 1;
+      const height = base * scale;
+      tree.style.height = `${Math.max(height, per100 ? base : 0) + (per100 ? 34 : 0)}px`;
       if (width < 10 || height < 10 || !items.length) return;
-      const total = items.reduce((a, i) => a + i.v, 0);
       tree.replaceChildren();
       squarify(items, 0, 0, width, height).forEach((tile) => {
         const link = document.createElement(tile.meta ? "a" : "div");
@@ -120,11 +132,10 @@ export default function DXYZChartWall({ calc, netAssets, shares, price, priceOk 
         name.className = "n";
         name.style.fontSize = `${Math.max(11, Math.min(30, Math.sqrt(area) / 8))}px`;
         name.textContent = tile.name;
-        const pct = `${((tile.v / total) * 100).toFixed(1)}%`;
-        const amount = per100 ? fmtUsd(tile.perHundred) : fmtM(tile.v / 1e6);
+        const pct = `${(per100 ? tile.perHundred : tile.pctOfNav).toFixed(1)}%`;
         const value = document.createElement("span");
         value.className = "v";
-        value.textContent = `${amount} · ${pct}`;
+        value.textContent = `${pct} · ${fmtM(tile.v / 1e6)}`;
         link.append(name, value);
         const move = tile.cash ? "" : !tile.meta ? "added after Oct 1" : c == null ? "no chart" : `2Y ${fmtC(c)}`;
         if (move) {
@@ -133,15 +144,29 @@ export default function DXYZChartWall({ calc, netAssets, shares, price, priceOk 
           change.textContent = move;
           link.append(change);
         }
-        link.title = `${tile.name} — ${fmtM(tile.v / 1e6)}${perOk ? ` · ${fmtUsd(tile.perHundred)} per $100 of DXYZ` : ""} (${pct})${move ? ` · ${move}` : ""}`;
+        link.title = per100
+          ? `${tile.name} — ${fmtUsd(tile.perHundred)} per $100 of DXYZ (${fmtM(tile.v / 1e6)} today)${move ? ` · ${move}` : ""}`
+          : `${tile.name} — ${pct} of Sept 30 net assets (${fmtM(tile.v / 1e6)})${move ? ` · ${move}` : ""}`;
         tree.append(link);
       });
+      if (per100) {
+        const par = document.createElement("div");
+        par.className = "dxyz-wall-par";
+        par.style.top = `${base}px`;
+        const extra = shownPer - 100;
+        const label = document.createElement("span");
+        par.append(label);
+        label.textContent = extra >= 0
+          ? `▲ $100 you paid · past this line: +${fmtUsd(extra)} of NAV from the discount`
+          : `▲ $100 you paid · the tiles stop ${fmtUsd(-extra)} short: the premium`;
+        tree.append(par);
+      }
     };
     draw();
     const observer = new ResizeObserver(draw);
     observer.observe(tree);
     return () => observer.disconnect();
-  }, [open, includeCash, per100, perOk, map]);
+  }, [open, includeCash, per100, map]);
 
   return (
     <details
@@ -174,8 +199,8 @@ export default function DXYZChartWall({ calc, netAssets, shares, price, priceOk 
               <h3 id="dxyz-tree-h">Portfolio map</h3>
               <div className="controls">
                 <div className="seg" role="radiogroup" aria-label="Tile values">
-                  <button type="button" role="radio" aria-checked={!per100} className={per100 ? "" : "on"} onClick={() => setMode("fund")}>Fund $M</button>
-                  <button type="button" role="radio" aria-checked={per100} className={per100 ? "on" : ""} disabled={!perOk} onClick={() => setMode("per100")}>Per $100 of DXYZ</button>
+                  <button type="button" role="radio" aria-checked={!per100} className={per100 ? "" : "on"} onClick={() => setMode("reported")}>As reported · 9/30</button>
+                  <button type="button" role="radio" aria-checked={per100} className={per100 ? "on" : ""} disabled={!perOk} onClick={() => setMode("per100")}>Per $100 · today</button>
                 </div>
                 <label className="toggle" htmlFor="dxyz-wall-cash">
                   <input
@@ -188,10 +213,16 @@ export default function DXYZChartWall({ calc, netAssets, shares, price, priceOk 
                 </label>
               </div>
             </div>
+            {!per100 && (
+              <p className="per100" data-testid="dxyz-map-reported">
+                <b>% of net assets at the September 30, 2026 filing</b> (${(FILED.netAssets / 1e9).toFixed(2)}B, NAV ${FILED.navPerShare.toFixed(2)}). Same basis as the Top 10 on destiny.xyz; adds up to 100%. Ignores today&apos;s DXYZ, ANT and SPCX prices.
+              </p>
+            )}
             {per100 && (
               <p className="per100" data-testid="dxyz-map-per100">
                 <b>$100 of DXYZ at ${map.price.toFixed(2)}{priceOk ? "" : "*"} buys {fmtUsd(map.perHundredTotal)} of NAV.</b>{" "}
                 {estimated ? "Estimated" : "Filed"} NAV ${map.nav.toFixed(2)}/share · {discount < 0 ? `${Math.abs(discount * 100).toFixed(0)}% discount` : `${(discount * 100).toFixed(0)}% premium`}.
+                {anthNow && anthFiled && ` Anthropic is ${anthNow.perHundred.toFixed(1)}% of what you paid, vs ${anthFiled.pctOfNav.toFixed(1)}% of reported NAV.`}
                 {!includeCash && ` Tiles show the ${fmtUsd(map.namedTotal * (map.perHundredTotal / map.netAssets))} in named positions; tick “Include cash & long tail” for the rest.`}
                 {!priceOk && ` *${priceChip}`}
               </p>
@@ -203,7 +234,7 @@ export default function DXYZChartWall({ calc, netAssets, shares, price, priceOk 
               aria-label={`Treemap of DXYZ positions sized by value${per100 ? ", labelled in dollars per $100 of DXYZ" : ""} and colored by two-year price change`}
             />
             <div className="legend">
-              <span>Tile size = position value{per100 ? " · labels = $ per $100 of DXYZ" : ""} · color = 2Y move on Notice ({CHART_CAPTURED})</span>
+              <span>{per100 ? "Tile area = $ of NAV per $100 of DXYZ, to scale against the $100 line" : "Tile size = % of Sept 30 net assets"} · color = 2Y move on Notice ({CHART_CAPTURED})</span>
               <span><i className="sw dn3" />down &gt;50%</span>
               <span><i className="sw dn2" />down</span>
               <span><i className="sw up1" />0–50%</span>
@@ -227,10 +258,10 @@ export default function DXYZChartWall({ calc, netAssets, shares, price, priceOk 
                       <span className={`chip ${cls}`}>{fmtC(meta.c)}</span>
                     </div>
                     <div className="meta">
-                      {fmtM(t.value / 1e6)} · {((t.value / map.namedTotal) * 100).toFixed(1)}% of positions{perOk ? ` · ${fmtUsd(t.perHundred)} per $100` : ""} · {meta.s}
+                      {fmtM(t.value / 1e6)} today{perOk ? ` · ${fmtUsd(t.perHundred)} per $100 of DXYZ` : ""} · {(REPORTED.named.find((r) => r.name === t.name)?.pctOfNav ?? 0).toFixed(1)}% reported · {meta.s}
                     </div>
                     {meta.c == null ? (
-                      <div className="chart empty">No Notice.co page. Beast and Ferox have none.</div>
+                      <div className="chart empty">No Notice.co page.</div>
                     ) : (
                       <div className="chart">
                         <img
@@ -249,8 +280,9 @@ export default function DXYZChartWall({ calc, netAssets, shares, price, priceOk 
 
           <footer>
             <p>Tile values are the calculator&apos;s current ledger: the September 30 NPORT holdings at your PPS/MOIC inputs, live SPCX and ANT, post-9/30 deals at cost, and the ATM bridge. Tiles sum to net assets. &quot;Cash &amp; other net assets&quot; is the money market (less post-9/30 deal cost), other assets less liabilities, and the bridge&apos;s modeled ATM proceeds, fees and interest. OpenAI combines the equity SPV (including the Aug 13 lot), the Oct 13 Series D lot and PPUs.</p>
+            <p>As reported uses the September 30 N-PORT at filed marks: each position&apos;s % of net assets, which is how destiny.xyz shows its Top 10. One-decimal weights match the site except Anthropic (20.96%, shown there as 20.9%) and SpaceX (8.37% across four lines, shown as 8.3%). The filing lists the 1.4% Hexagon Master LLC – Series 1 position as Ferox Games B.V. Series F preferred; destiny.xyz calls it General Intuition, and so does this map.</p>
             <p>Per $100 of DXYZ = position value ÷ shares outstanding ÷ DXYZ price × 100, using the same shares and price as the bottom bar, so the total equals NAV ÷ price × 100. At a discount it is more than $100; at a premium, less.</p>
-            <p>Charts are Notice.co&apos;s 2Y view, screenshotted {CHART_CAPTURED}. Notice prices are algorithmic estimates from secondary and reference data. The percent on each card is the change Notice shows over the visible window. Fluidstack and CHAOS histories start partway through the two years. Beast Industries and Ferox Games have no Notice page. Positions bought after the capture (Erebor, EnduroSat, Synchron, and the post-9/30 deals) are grey with no chart.</p>
+            <p>Charts are Notice.co&apos;s 2Y view, screenshotted {CHART_CAPTURED}. Notice prices are algorithmic estimates from secondary and reference data. The percent on each card is the change Notice shows over the visible window. Fluidstack and CHAOS histories start partway through the two years. Beast Industries and General Intuition (Ferox) have no Notice page. Positions bought after the capture (Erebor, EnduroSat, Synchron, and the post-9/30 deals) are grey with no chart.</p>
             <p>Boom&apos;s cliff in early 2026 is probably a share-basis change (recap or new share class) in Notice&apos;s series rather than a 97% loss. Treat that chart with caution.</p>
           </footer>
         </div>
@@ -359,7 +391,7 @@ const WALL_CSS = `
 .dxyz-wall .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .dxyz-wall .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .dxyz-wall .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.dxyz-wall .seg button { font: inherit; font-size: 13px; padding: 5px 10px; border: 0; background: var(--surface); color: var(--muted); cursor: pointer; }
+.dxyz-wall .seg button { white-space: nowrap; font: inherit; font-size: 13px; padding: 5px 10px; border: 0; background: var(--surface); color: var(--muted); cursor: pointer; }
 .dxyz-wall .seg button + button { border-left: 1px solid var(--line); }
 .dxyz-wall .seg button.on { background: var(--ink); color: #fff; }
 .dxyz-wall .seg button:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -397,6 +429,19 @@ const WALL_CSS = `
   gap: 2px;
   text-decoration: none;
 }
+.dxyz-wall-par {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed var(--ink);
+  display: flex;
+  justify-content: flex-end;
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink);
+  pointer-events: none;
+}
+.dxyz-wall-par span { background: var(--surface); padding: 2px 8px; border: 1px solid var(--ink); border-top: 0; border-radius: 0 0 4px 4px; }
 .dxyz-wall-tile:hover { filter: brightness(1.06); }
 .dxyz-wall-tile .n { font-weight: 650; line-height: 1.1; }
 .dxyz-wall-tile .v, .dxyz-wall-tile .c {

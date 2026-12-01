@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.25.1.0] — 2026-12-01
+
+- `/dxyz` portfolio map now has two views, and cash and the long tail are shown by default.
+  - **As reported · 9/30** is each position's % of Sept 30 net assets at filed marks: the basis destiny.xyz uses for its Top 10, adding up to 100%. The top 10 names and order match the site. The one-decimal weights match too, except Anthropic (20.96%; the site shows 20.9%) and SpaceX (8.37%; the site shows 8.3%).
+  - **Per $100 · today** sizes tiles by today's values (live ANT/SPCX, sliders, ATM bridge) as $ of NAV per $100 of DXYZ. The map is drawn to scale against a dashed "$100 you paid" line, so a discount runs past it and a premium stops short. The header compares, e.g. "Anthropic is 35.1% of what you paid, vs 21.0% of reported NAV."
+  - The 1.4% Hexagon Master LLC – Series 1 position (filed as Ferox Games B.V. Series F preferred) is labelled General Intuition, as on destiny.xyz.
+
 ## [0.25.0.0] — 2026-12-01
 
 - `/dxyz` portfolio map follows the calculator. Tiles are built from the NAV ledger (`lib/dxyzMap.mjs`), so the PPS and MOIC inputs, live ANT and SPCX, the post-9/30 deals and the ATM bridge all resize them. Before, it was a hard-coded Oct 1 snapshot (June 30 baseline: Anthropic $236M, cash $771M). Tiles sum to the bridge's pro forma net assets. New toggle: **Fund $M / Per $100 of DXYZ**. Per-$100 value = position ÷ shares ÷ DXYZ price × 100, using the bottom bar's shares and price, so the total equals NAV ÷ price × 100 (e.g. "$100 of DXYZ at $25.84 buys $150.96 of NAV"). OpenAI combines the equity SPV, the Oct 13 Series D lot and PPUs. Positions added after the Oct 1 chart capture show grey with no chart. Notice.co colors and charts stay a dated Oct 1 layer (`lib/dxyzChartMeta.mjs`).

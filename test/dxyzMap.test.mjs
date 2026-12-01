@@ -67,3 +67,17 @@ test("every Oct 1 chart capture resolves to a live tile", () => {
   const names = new Set(map.named.map((t) => t.name));
   for (const name of Object.keys(CHART_META)) assert.ok(names.has(name), name);
 });
+
+// destiny.xyz "Top 10 holdings" as of Sept 30, 2026. Same names and order; the
+// one-decimal weights match except Anthropic (20.964% → site shows 20.9) and
+// SpaceX (8.37% across four lines → site shows 8.3).
+test("as-reported view matches destiny.xyz Sept 30 top 10", () => {
+  const map = buildMapTiles({ calc: calculateDxyzNav({ includeSubsequent: false }), shares: SHARES, price: 0 });
+  const destiny = [
+    ["Anthropic", 21.0], ["OpenAI", 12.9], ["SpaceX", 8.4], ["OpenEvidence", 1.9], ["Shield AI", 1.7],
+    ["General Intuition", 1.4], ["Databricks", 1.3], ["Erebor", 1.1], ["Tenstorrent", 1.0], ["Revolut", 0.9],
+  ];
+  assert.deepEqual(map.named.slice(0, 10).map((t) => [t.name, Math.round(t.pctOfNav * 10) / 10]), destiny);
+  const all = [...map.named, ...map.extra].reduce((s, t) => s + t.pctOfNav, 0);
+  assert.ok(Math.abs(all - 100) < 1e-9);
+});
