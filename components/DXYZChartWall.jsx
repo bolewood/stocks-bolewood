@@ -384,7 +384,7 @@ const WALL_CSS = `
 .dxyz-wall .sw.up3 { background: var(--up-3); }
 .dxyz-wall .sw.up4 { background: var(--up-4); }
 .dxyz-wall .sw.na { background: var(--na); }
-#dxyz-wall-tree { position: relative; width: 100%; height: clamp(360px, 52vw, 560px); }
+#dxyz-wall-tree { position: relative; width: 100%; height: clamp(360px, 52vw, 560px); overflow: hidden; }
 .dxyz-wall-tile {
   position: absolute;
   box-sizing: border-box;
@@ -407,6 +407,7 @@ const WALL_CSS = `
 .dxyz-wall-tile .c { font-weight: 500; }
 .dxyz-wall-tile.small .v, .dxyz-wall-tile.small .c { display: none; }
 .dxyz-wall-tile.tiny .n { display: none; }
+.dxyz-wall-tile.tiny { padding: 0; border-width: 1px; }
 .dxyz-wall .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 12px; }
 .dxyz-wall .card {
   background: var(--surface);
