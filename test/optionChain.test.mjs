@@ -13,7 +13,7 @@ import {
   antExposureCost,
   yearsToExpiry,
 } from "../lib/optionChain.mjs";
-import { constantMaturityIv, mergeHistory, ivHistoryStats, snapshotFromChains } from "../lib/optionSnapshots.mjs";
+import { constantMaturityIv, mergeHistory, ivHistoryStats, snapshotFromChains, cmIvSeries } from "../lib/optionSnapshots.mjs";
 
 test("normCdf and put-call parity", () => {
   assert.ok(Math.abs(normCdf(0) - 0.5) < 1e-7);
@@ -106,7 +106,9 @@ test("snapshot history: derived fields only, one entry per date, stats exclude t
   assert.equal(h[0].takenAt, "t2");
   const mk = (date, iv) => ({ date, tickers: { DXYZ: { expiries: [{ dte: 30, atmIv: iv }] } } });
   const hist = [mk("2026-12-01", 0.4), mk("2026-12-02", 0.5), mk("2026-12-03", 0.6), mk("2026-12-04", 0.9)];
-  const st = ivHistoryStats(hist, "DXYZ", 0.9, { today: "2026-12-04" });
+  const series = cmIvSeries(hist);
+  assert.deepEqual(series[0], { date: "2026-12-01", iv: { DXYZ: 0.4 } });
+  const st = ivHistoryStats(series, "DXYZ", 0.9, { today: "2026-12-04" });
   assert.equal(st.n, 3);
   assert.equal(st.percentile, 1);
   assert.ok(st.z > 0);

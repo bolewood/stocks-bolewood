@@ -319,15 +319,12 @@ export default function SpreadMonitor() {
   const atmCall = (t) => {
     const c = ch[t];
     if (!c || !target) return null;
-    const exps = [...new Set(c.nearMoney.map((o) => o.expiry))];
+    const exps = c.expiries.filter((e) => e.call?.iv != null);
     if (!exps.length) return null;
     const tMs = Date.parse(target);
-    const exp = exps.reduce((b, e) => (Math.abs(Date.parse(e) - tMs) < Math.abs(Date.parse(b) - tMs) ? e : b));
-    const S = c.underlying.price;
-    const calls = c.nearMoney.filter((o) => o.type === "C" && o.expiry === exp && o.iv != null);
-    if (!calls.length) return null;
-    const opt = calls.reduce((b, o) => (Math.abs(o.strike - S) < Math.abs(b.strike - S) ? o : b));
-    return { ...opt, mid: opt.mid ?? (opt.ivBasis === "last" ? opt.last : null), expiry: exp, spot: S };
+    const e = exps.reduce((b, x) => (Math.abs(Date.parse(x.expiry) - tMs) < Math.abs(Date.parse(b.expiry) - tMs) ? x : b));
+    const opt = e.call;
+    return { ...opt, mid: opt.mid ?? (opt.ivBasis === "last" ? opt.last : null), expiry: e.expiry, spot: c.underlying.price };
   };
   const antSpot = ch.ANT?.underlying?.price ?? last?.ANT;
   const costRows = ["DXYZ", "VCX", "ANT"].map((t) => {
@@ -535,7 +532,7 @@ export default function SpreadMonitor() {
                 {TICKERS.map((t) => {
                   const iv = constantMaturityIv(ch[t]?.expiries);
                   const rv = spread?.vols?.[t]?.daily20;
-                  const hs = history?.entries?.length ? ivHistoryStats(history.entries, t, iv, { today }) : null;
+                  const hs = history?.cmIv?.length ? ivHistoryStats(history.cmIv, t, iv, { today }) : null;
                   return (
                     <tr key={t}>
                       <th><span className="sm-swatch" style={{ background: COLOR[t] }} />{t}</th>
@@ -552,7 +549,7 @@ export default function SpreadMonitor() {
             <p className="sm-note">
               {CONSTANT_MATURITY_DAYS}-day IV interpolates total variance between the expiries on either side, and is blank when no expiry falls on each side. ANT&apos;s 20-day realized vol covers only its trading days so far.{" "}
               {history?.configured
-                ? `Snapshot history: ${history.entries.length} day${history.entries.length === 1 ? "" : "s"} stored (daily at 4:30 pm ET).`
+                ? `Snapshot history: ${history.days} day${history.days === 1 ? "" : "s"} stored (daily at 3:30 pm ET).`
                 : "Snapshot history: the daily snapshot job is built but not yet storing (no Blob store connected), so the history column stays blank until it is switched on."}
             </p>
 

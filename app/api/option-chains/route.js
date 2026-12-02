@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { OPTION_TICKERS, RISK_FREE_RATE } from "../../../lib/optionChain.mjs";
 import { fetchChainSummary } from "../../../lib/optionChainFetch.mjs";
 import { readSnapshotHistory } from "../../../lib/optionSnapshotStore.mjs";
+import { cmIvSeries } from "../../../lib/optionSnapshots.mjs";
 import { mapLimit } from "../../../lib/liveQuoteCache.mjs";
 
 // Delayed option chains for /spread (Screen 3). Nasdaq's public chain JSON,
@@ -44,13 +45,21 @@ export async function GET() {
   const errors = {};
   for (const t of OPTION_TICKERS) {
     const c = cache.get(t);
-    if (c) chains[t] = { ...c.summary, fetchedAt: new Date(c.fetchedAt).toISOString(), source: now - c.fetchedAt < CACHE_TTL_MS ? "live" : "stale" };
+    // nearMoney stays server-side: the page uses each expiry's ATM call/put.
+    if (c) chains[t] = { ticker: c.summary.ticker, underlying: c.summary.underlying, expiries: c.summary.expiries, fetchedAt: new Date(c.fetchedAt).toISOString(), source: now - c.fetchedAt < CACHE_TTL_MS ? "live" : "stale" };
     const f = failures.get(t);
     if (f) errors[t] = f.error;
   }
   const source = Object.keys(chains).length === 0 ? "unavailable" : Object.keys(errors).length ? "partial" : "live";
   return NextResponse.json(
-    { source, asOf: new Date(now).toISOString(), riskFreeRate: RISK_FREE_RATE, chains, errors, history },
+    {
+      source,
+      asOf: new Date(now).toISOString(),
+      riskFreeRate: RISK_FREE_RATE,
+      chains,
+      errors,
+      history: { configured: history.configured, days: history.entries.length, cmIv: cmIvSeries(history.entries), error: history.error },
+    },
     { headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } }
   );
 }

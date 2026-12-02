@@ -7,7 +7,7 @@
   },
   "schedules": {
     "option-snapshot": {
-      "schedule": "30 16 * * 1-5",
+      "schedule": "30 15 * * 1-5",
       "timezone": "America/New_York",
       "function": "api/option-snapshot"
     }

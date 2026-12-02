@@ -6,7 +6,8 @@ import { blobConfigured, readSnapshotHistory, writeSnapshotHistory } from "../..
 import { etDateKey, isNyseSessionDate } from "../../../lib/privateTape.mjs";
 
 // Daily option snapshot for /spread Screen 3 (vercel.json schedule
-// "option-snapshot", 16:30 America/New_York on weekdays). A private
+// "option-snapshot", 15:30 America/New_York on weekdays, inside the session so
+// composite bid/ask quotes exist; after the close they go blank). A private
 // schedule/v1beta function: only Vercel's scheduler can invoke it. Writes
 // derived stats (ATM IV band, 25Δ skew, open interest per expiry) to private
 // Blob. Idempotent per date; no-ops on market holidays and until a Blob store
