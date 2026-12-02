@@ -25,6 +25,7 @@ export default function Header() {
     { href: "/vcx", label: "VCX" },
     { href: "/dxyz", label: "DXYZ" },
     { href: "/book", label: "Book" },
+    { href: "/spread", label: "Spread" },
     // Temporary: standing Anthropic IPO tape until the listing. Remove after.
     { href: "/anthropic-ipo-tape", label: "IPO tape", highlight: true },
     { href: "/ai", label: "AI Per $" },
