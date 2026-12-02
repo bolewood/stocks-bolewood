@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.26.0.0] — 2026-12-02
+
+- New `/spread` page: a monitor for ANT, SPCX, DXYZ and VCX now that all four trade (header link "Spread").
+  - **01 Look-through discounts.** DXYZ and VCX NAV at every 30-minute bar since ANT's first trade (Nov 19), with ANT and SPCX at that bar's price. DXYZ uses the `/dxyz` ledger plus the ATM bridge as of each day; VCX uses the `/vcx` ledger with the Anthropic vehicles × ANT ÷ $58.90. Shows each discount, the DXYZ − VCX discount spread, and z-scores vs the last 5 sessions or since listing (N shown). Also ANT $ per $100 of each fund and NAV-neutral hedge ratios.
+  - **02 Residual tape.** Each fund's 30-minute returns regressed on ANT and SPCX; the last-session and 5-session unexplained move with z, the cumulative residual, correlation matrices (intraday since ANT, daily per pair, 60-day ex-ANT) and realized vols, all with N.
+  - **03 Options.** Nasdaq delayed chains: ATM IV by expiry with bid→ask IV whiskers, 30-day IV vs 20-day realized, and the premium per $1 of ANT delta-notional through DXYZ, VCX and ANT ATM calls (NAV look-through or empirical price beta).
+- New APIs: `/api/spread` (Yahoo bars → discounts, residuals, correlations, vols) and `/api/option-chains` (Nasdaq chains → Black-Scholes IVs, deltas, per-expiry summaries).
+- Daily option snapshot job: a private Vercel Schedule function (`option-snapshot`, 3:30 pm ET weekdays) stores derived per-expiry stats in private Vercel Blob. It no-ops until a Blob store is connected.
+- The VCX holdings ledger moved from `components/VCXNAVFinder.jsx` to `lib/vcxNav.mjs` (no value changes) so `/vcx` and `/spread` share it.
+
 ## [0.25.1.1] — 2026-12-01
 
 - `/dxyz` map footer and card note: Ferox Games B.V. (formerly Get Wrecked B.V.) is General Intuition's earlier Dutch entity, per PitchBook. The footer also cites the Medal spin-out (TechCrunch, Oct 16, 2025). This replaces the "destiny.xyz calls it" hedge. Copy only.
