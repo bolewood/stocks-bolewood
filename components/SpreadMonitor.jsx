@@ -186,9 +186,10 @@ function TermChart({ chains }) {
           <div>ATM IV {pct(hover.atmIv)} ({hover.atmIvBasis === "mid" ? "mid" : hover.atmIvBasis === "last" ? "last trade" : "mid/last"})</div>
           <div>bid→ask IV {pct(hover.atmIvBid)} → {pct(hover.atmIvAsk)}</div>
           <div>OI calls {hover.callOi.toLocaleString()} · puts {hover.putOi.toLocaleString()}</div>
+          <div>spot used {usd(hover.spot)} ({hover.spotBasis === "parity" ? "put-call parity" : "last trade"})</div>
         </div>
       )}
-      <p className="sm-note">Filled dot: IV from the bid/ask mid. Hollow: from the last trade (quotes blank). Whisker: IV at the bid to IV at the ask, so a long whisker means the market is too wide to say where IV really is.</p>
+      <p className="sm-note">Filled dot: IV from the bid/ask mid. Hollow: from the last trade (quotes blank). Where calls and puts are both quoted tightly, IVs are priced off the spot implied by put-call parity for that expiry, not Nasdaq&apos;s last trade, so calls and puts agree (checked against IBKR on Dec 3: ANT Jan 15 IVs within ~0.5 vol pts). Whisker: IV at the bid to IV at the ask, so a long whisker means the market is too wide to say where IV really is.</p>
     </div>
   );
 }

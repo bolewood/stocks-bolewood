@@ -12,6 +12,9 @@ import {
   enrichContract,
   antExposureCost,
   yearsToExpiry,
+  nasdaqChainUrl,
+  remainingOffsets,
+  mergeNasdaqPages,
 } from "../lib/optionChain.mjs";
 import { constantMaturityIv, mergeHistory, ivHistoryStats, snapshotFromChains, cmIvSeries } from "../lib/optionSnapshots.mjs";
 
@@ -104,6 +107,18 @@ test("snapshot history: derived fields only, one entry per date, stats exclude t
   h = mergeHistory(h, { ...snap, takenAt: "t2" });
   assert.equal(h.length, 1);
   assert.equal(h[0].takenAt, "t2");
+  // A same-day re-run that missed DXYZ keeps the earlier DXYZ data.
+  h = mergeHistory(h, { date: "2026-12-02", takenAt: "t3", tickers: { ANT: { spot: 1, expiries: [] } } });
+  assert.deepEqual(Object.keys(h[0].tickers).sort(), ["ANT", "DXYZ"]);
+  assert.equal(h[0].takenAt, "t3");
+  // A later last-trade-based capture does not overwrite an earlier mid-based one…
+  const lastOnly = { spot: 27, expiries: [{ expiry: "2026-12-18", dte: 16, atmIv: 0.9, atmIvBasis: "last" }] };
+  h = mergeHistory(h, { date: "2026-12-02", takenAt: "t4", tickers: { DXYZ: lastOnly } });
+  assert.equal(h[0].tickers.DXYZ.spot, 26);
+  // …but an equally good later capture does.
+  const midToo = { spot: 28, expiries: [{ expiry: "2026-12-18", dte: 16, atmIv: 0.5, atmIvBasis: "mid" }] };
+  h = mergeHistory(h, { date: "2026-12-02", takenAt: "t5", tickers: { DXYZ: midToo } });
+  assert.equal(h[0].tickers.DXYZ.spot, 28);
   const mk = (date, iv) => ({ date, tickers: { DXYZ: { expiries: [{ dte: 30, atmIv: iv }] } } });
   const hist = [mk("2026-12-01", 0.4), mk("2026-12-02", 0.5), mk("2026-12-03", 0.6), mk("2026-12-04", 0.9)];
   const series = cmIvSeries(hist);
@@ -112,4 +127,69 @@ test("snapshot history: derived fields only, one entry per date, stats exclude t
   assert.equal(st.n, 3);
   assert.equal(st.percentile, 1);
   assert.ok(st.z > 0);
+});
+
+test("Nasdaq paging: 500-row pages by offset, merged and de-duplicated", () => {
+  assert.match(nasdaqChainUrl("ANT"), /limit=3000&fromdate/);
+  assert.match(nasdaqChainUrl("ANT", { offset: 1000, limit: 500 }), /limit=500&offset=1000&/);
+  assert.deepEqual(remainingOffsets(1225, 1225), []); // full chain in one response
+  assert.deepEqual(remainingOffsets(1225, 500), [500, 1000]); // capped first page
+  assert.deepEqual(remainingOffsets(1225, 0), []);
+  assert.equal(remainingOffsets(100_000, 500).length, 11); // capped at 12 pages
+  const row = PAYLOAD.data.table.rows[2];
+  const page2 = { data: { totalRecord: 4, table: { rows: [row, { ...row, drillDownURL: row.drillDownURL.replace("270319c00025000", "270319c00030000"), strike: "30.00" }] } } };
+  const merged = mergeNasdaqPages([PAYLOAD, page2]);
+  assert.equal(merged.data.lastTrade, PAYLOAD.data.lastTrade);
+  const parsed = parseNasdaqChain(merged, "DXYZ");
+  // 2 rows on page 1 + 1 new on page 2 (the repeated Mar 25 row is dropped) = 3 rows × call/put
+  assert.equal(parsed.contracts.length, 6);
+});
+
+test("fetchChainSummary retries Nasdaq's transient empty answer, then pages a capped response", async () => {
+  const { fetchChainSummary } = await import("../lib/optionChainFetch.mjs");
+  const empty = { data: { totalRecord: 0, lastTrade: null, table: { rows: null } }, message: "Options are not available for this symbol" };
+  const rows = PAYLOAD.data.table.rows;
+  // First good answer holds 2 of 3 rows (as if capped); the offset page holds the rest.
+  const page1 = { data: { ...PAYLOAD.data, totalRecord: 3, table: { rows: rows.slice(0, 2) } } };
+  const page2 = { data: { ...PAYLOAD.data, totalRecord: 3, table: { rows: rows.slice(2) } } };
+  const urls = [];
+  const replies = [empty, page1, page2];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    urls.push(String(url));
+    return { ok: true, json: async () => replies.shift() };
+  };
+  try {
+    const s = await fetchChainSummary("DXYZ", Date.parse("2026-12-02T17:00:00Z"), { attempts: 2, backoffMs: [1] });
+    assert.equal(urls.length, 3);
+    assert.match(urls[2], /offset=2&/);
+    assert.deepEqual(s.expiries.map((e) => e.expiry), ["2026-12-18", "2027-03-19"]);
+    replies.push(empty, empty);
+    await assert.rejects(fetchChainSummary("DXYZ", Date.now(), { attempts: 2, backoffMs: [1] }), /not available.*after 2 tries/);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("parity-implied spot removes the stock/option timestamp skew", async () => {
+  const { parityImpliedSpot } = await import("../lib/optionChain.mjs");
+  const [Strue, T, r, s] = [119.22, 43 / 365, 0.0378, 0.785];
+  const mk = (type, K, w = 0.2) => {
+    const px = bsPrice(type, Strue, K, T, r, s);
+    return { type, strike: K, bid: px - w / 2, ask: px + w / 2 };
+  };
+  const chain = [115, 120, 125].flatMap((K) => [mk("C", K), mk("P", K)]);
+  const implied = parityImpliedSpot(chain, 118.39, T, r);
+  assert.ok(Math.abs(implied - Strue) < 1e-6);
+  // With the implied spot, call and put at a strike back out the same σ.
+  const c = chain.find((x) => x.type === "C" && x.strike === 120);
+  const p = chain.find((x) => x.type === "P" && x.strike === 120);
+  const ivc = impliedVol("C", (c.bid + c.ask) / 2, implied, 120, T, r);
+  const ivp = impliedVol("P", (p.bid + p.ask) / 2, implied, 120, T, r);
+  assert.ok(Math.abs(ivc - s) < 1e-5 && Math.abs(ivp - s) < 1e-5);
+  // Wide markets (DXYZ/VCX-style) don't drive the forward.
+  const wide = [25].flatMap((K) => [mk("C", K, 2), mk("P", K, 2)]).map((x) => ({ ...x, strike: 25 }));
+  assert.equal(parityImpliedSpot(wide, 26, 0.3, r), null);
+  // A bad print more than 5% away is ignored.
+  assert.equal(parityImpliedSpot(chain, 100, T, r), null);
 });
