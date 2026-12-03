@@ -8,7 +8,7 @@
     - ANT Jan 15 $115/$120/$125 IVs now match IBKR within about 0.5 vol points, and deltas within about 0.01.
     - Wide DXYZ and VCX markets still use the last trade. The chart tooltip shows which spot was used.
   - **Nasdaq flaps.** For a minute or two at a time, Nasdaq answers "Options are not available for this symbol" with no rows. The fetcher now treats that as transient and retries: 3 tries in the page route, 6 over about 95 seconds in the snapshot job. If Nasdaq ever returns fewer rows than `totalRecord`, the rest is fetched by offset.
-  - **Snapshot schedule.** The snapshot runs at 15:30 and 15:45 ET. A same-day rerun keeps any ticker it failed to fetch, so a flap can't erase data already captured.
+  - **Snapshot schedule.** The snapshot runs at 15:30 and 15:45 ET. Per ticker, a same-day rerun replaces the earlier capture only if it has at least as many mid-priced ATM IVs. A flap, or a run after quotes go blank, never overwrites better data.
 
 ## [0.26.0.0] — 2026-12-02
 

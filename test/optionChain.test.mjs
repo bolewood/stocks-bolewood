@@ -111,6 +111,14 @@ test("snapshot history: derived fields only, one entry per date, stats exclude t
   h = mergeHistory(h, { date: "2026-12-02", takenAt: "t3", tickers: { ANT: { spot: 1, expiries: [] } } });
   assert.deepEqual(Object.keys(h[0].tickers).sort(), ["ANT", "DXYZ"]);
   assert.equal(h[0].takenAt, "t3");
+  // A later last-trade-based capture does not overwrite an earlier mid-based one…
+  const lastOnly = { spot: 27, expiries: [{ expiry: "2026-12-18", dte: 16, atmIv: 0.9, atmIvBasis: "last" }] };
+  h = mergeHistory(h, { date: "2026-12-02", takenAt: "t4", tickers: { DXYZ: lastOnly } });
+  assert.equal(h[0].tickers.DXYZ.spot, 26);
+  // …but an equally good later capture does.
+  const midToo = { spot: 28, expiries: [{ expiry: "2026-12-18", dte: 16, atmIv: 0.5, atmIvBasis: "mid" }] };
+  h = mergeHistory(h, { date: "2026-12-02", takenAt: "t5", tickers: { DXYZ: midToo } });
+  assert.equal(h[0].tickers.DXYZ.spot, 28);
   const mk = (date, iv) => ({ date, tickers: { DXYZ: { expiries: [{ dte: 30, atmIv: iv }] } } });
   const hist = [mk("2026-12-01", 0.4), mk("2026-12-02", 0.5), mk("2026-12-03", 0.6), mk("2026-12-04", 0.9)];
   const series = cmIvSeries(hist);
