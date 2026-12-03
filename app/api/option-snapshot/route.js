@@ -1,6 +1,6 @@
 import { handleSchedule } from "@vercel/schedules";
 import { OPTION_TICKERS } from "../../../lib/optionChain.mjs";
-import { fetchChainSummary } from "../../../lib/optionChainFetch.mjs";
+import { fetchChainSummary, SNAPSHOT_RETRY } from "../../../lib/optionChainFetch.mjs";
 import { snapshotFromChains, mergeHistory } from "../../../lib/optionSnapshots.mjs";
 import { blobConfigured, readSnapshotHistory, writeSnapshotHistory } from "../../../lib/optionSnapshotStore.mjs";
 import { etDateKey, isNyseSessionDate } from "../../../lib/privateTape.mjs";
@@ -29,7 +29,7 @@ export const POST = handleSchedule(async (metadata) => {
   await Promise.all(
     OPTION_TICKERS.map(async (t) => {
       try {
-        chains[t] = await fetchChainSummary(t, now);
+        chains[t] = await fetchChainSummary(t, now, SNAPSHOT_RETRY);
       } catch (err) {
         errors[t] = String(err?.message || err);
       }

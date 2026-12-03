@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.26.1.0] — 2026-12-03
+
+- `/spread` options, checked against IBKR on Dec 3:
+  - **Put-call parity spot.** Implied vols are now priced off the spot implied by put-call parity for each expiry. It is the median of C − P + K·e^(−rT) at the three strikes nearest spot, using only quotes within 15% of mid.
+    - Before, IVs were priced off Nasdaq's last trade, which is out of step with the delayed option quotes (and carries borrow cost). That put ANT calls about 5 vol points above puts at the same strike.
+    - ANT Jan 15 $115/$120/$125 IVs now match IBKR within about 0.5 vol points, and deltas within about 0.01.
+    - Wide DXYZ and VCX markets still use the last trade. The chart tooltip shows which spot was used.
+  - **Nasdaq flaps.** For a minute or two at a time, Nasdaq answers "Options are not available for this symbol" with no rows. The fetcher now treats that as transient and retries: 3 tries in the page route, 6 over about 95 seconds in the snapshot job. If Nasdaq ever returns fewer rows than `totalRecord`, the rest is fetched by offset.
+  - **Snapshot schedule.** The snapshot runs at 15:30 and 15:45 ET. A same-day rerun keeps any ticker it failed to fetch, so a flap can't erase data already captured.
+
 ## [0.26.0.0] — 2026-12-02
 
 - New `/spread` page: a monitor for ANT, SPCX, DXYZ and VCX now that all four trade (header link "Spread").
